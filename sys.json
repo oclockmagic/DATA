@@ -1,0 +1,40 @@
+{
+  "sys": {
+    "melody.dat": 29965958,
+    "quota.dat": 29965958,
+    "fcard.dat": 29965958,
+    "coloreq.dat": 29965958,
+    "colorpk.dat": 29926797,
+    "bass.dat": 29926797,
+    "back.dat": 29965958,
+    "emoji.emj": 29965958,
+    "backemoji.emj": 29965958,
+    "updater.bin": 29924038,
+    "firmware.bin": 29924059
+  },
+  "zing": {
+    "apiKey": "X5BM3w8N7MKozC0B85o4KMlzLZKhV00y",
+    "secret": "acOrvUS15XRW2o9JksiK1KgQ6Vbds8ZW",
+    "version": "1.22.1"
+  },
+  "groq": {
+    "apiKeys": [
+      "mbx:2a120c36191b3b190c151608590578743a16352e00363d4d10350b085003746f18102519310a18201135151f75766a731b021e0a0e180a33"
+    ],
+    "model": "whisper-large-v3-turbo"
+  },
+  "xiaozhi": [
+    {
+      "name": "xiaozhi",
+      "url": "https://api.tenclass.net/xiaozhi/ota/"
+    },
+    {
+      "name": "vietbox",
+      "url": "https://vietbot.vn/ota/"
+    },
+    {
+      "name": "dbrobot",
+      "url": "https://sv1.dbrobot.vn/xiaozhi/ota/"
+    }
+  ]
+}

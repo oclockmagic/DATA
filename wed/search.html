@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=0.9,maximum-scale=1.0,user-scalable=no">
+    <meta name="author" content="Linh An">
+    <title>SEARCH &amp; PLAYER - MAGIC O'CLOCK</title>
+    <style>
+        :root {
+            --bg-dark: #06021d;
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --cyan: #38bdf8;
+            --emerald: #00e676;
+            --danger: #ff4d4d;
+            --card-bg: rgba(15, 23, 42, 0.56);
+            --card-border: rgba(255, 255, 255, 0.10);
+            --card-inner: rgba(0, 0, 0, 0.34);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 12px 10px 18px 10px;
+            background-color: var(--bg-dark);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' id='eAMJOgF4ve61' viewBox='0 0 640 480' shape-rendering='geometricPrecision' text-rendering='geometricPrecision' style='background-color:rgb(6,2,29)'%3E%3Cstyle%3E%3C!%5BCDATA%5B%23eAMJOgF4ve62 %7Banimation: eAMJOgF4ve62_s_do 12000ms linear infinite normal forwards%7D@keyframes eAMJOgF4ve62_s_do %7B 0%25 %7Bstroke-dashoffset: 0%7D 100%25 %7Bstroke-dashoffset: 300%7D%7D %23eAMJOgF4ve63 %7Banimation: eAMJOgF4ve63_s_do 12000ms linear infinite normal forwards%7D@keyframes eAMJOgF4ve63_s_do %7B 0%25 %7Bstroke-dashoffset: 0%7D 100%25 %7Bstroke-dashoffset: 360%7D%7D %23eAMJOgF4ve64 %7Banimation: eAMJOgF4ve64_s_do 12000ms linear infinite normal forwards%7D@keyframes eAMJOgF4ve64_s_do %7B 0%25 %7Bstroke-dashoffset: 0%7D 100%25 %7Bstroke-dashoffset: 500%7D%7D %23eAMJOgF4ve65 %7Banimation: eAMJOgF4ve65_s_do 12000ms linear infinite normal forwards%7D@keyframes eAMJOgF4ve65_s_do %7B 0%25 %7Bstroke-dashoffset: 0%7D 100%25 %7Bstroke-dashoffset: 360%7D%7D%5D%5D%3E%3C/style%3E%3Cdefs%3E%3ClinearGradient id='eAMJOgF4ve62-stroke' x1='0' y1='0.5' x2='1' y2='0.5' spreadMethod='pad' gradientUnits='objectBoundingBox'%3E%3Cstop offset='0%25' stop-color='rgb(0,54,164)'/%3E%3Cstop offset='49%25' stop-color='rgb(106,35,100)'/%3E%3Cstop offset='100%25' stop-color='rgb(76,206,255)'/%3E%3C/linearGradient%3E%3ClinearGradient id='eAMJOgF4ve63-stroke' x1='0' y1='0.5' x2='1' y2='0.5' spreadMethod='pad' gradientUnits='objectBoundingBox'%3E%3Cstop offset='0%25' stop-color='rgb(255,255,255)'/%3E%3Cstop offset='48%25' stop-color='rgb(53,159,173)'/%3E%3Cstop offset='100%25' stop-color='rgb(175,172,122)'/%3E%3C/linearGradient%3E%3ClinearGradient id='eAMJOgF4ve64-stroke' x1='0' y1='0.5' x2='1' y2='0.5' spreadMethod='pad' gradientUnits='objectBoundingBox'%3E%3Cstop offset='0%25' stop-color='rgb(174,59,212)'/%3E%3Cstop offset='48%25' stop-color='rgb(43,196,195)'/%3E%3Cstop offset='100%25' stop-color='rgb(255,0,246)'/%3E%3C/linearGradient%3E%3ClinearGradient id='eAMJOgF4ve65-stroke' x1='0' y1='0.5' x2='1' y2='0.5' spreadMethod='pad' gradientUnits='objectBoundingBox'%3E%3Cstop offset='0%25' stop-color='rgb(255,255,255)'/%3E%3Cstop offset='48%25' stop-color='rgba(255,176,195,0.77)'/%3E%3Cstop offset='100%25' stop-color='rgba(255,255,255,0.52)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath id='eAMJOgF4ve62' d='M-28.18,236.78C-22.41,115.99,38.36,34.85,85.69,12.37C108.26,1.65,173.97,-28.61,211.09,56.92C233.14,107.73,222.3,173.14,192.94,209.55C180.87,224.52,153.37,253.7,131.06,242.55C101.64,227.84,116.11,176.64,126.11,154.27C147.51,106.44,210.91,48.61,268.02,67.65C341.23,92.05,235.73,215.21,272.97,252.45C329.07,308.55,352.08,178.5,396.72,173.25C431.4,169.17,433.48,234.61,512.23,253.28C599.24,273.9,661.79,187.65,640,147.67C596.38,67.65,512.53,103.63,480.88,147.67C424.67,225.87,486.66,336.32,395.07,403.43C337.65,445.51,251.97,417.58,192.94,366.31C94.89,281.14,16.93,270.27,-54.96,480' opacity='0.25' fill='none' stroke='url(%23eAMJOgF4ve62-stroke)' stroke-width='40' stroke-linecap='round' stroke-dasharray='0.01,300'/%3E%3Cpath id='eAMJOgF4ve63' d='M396.72,-4.3C420.88,-42.95,585.24,-26.55,584,77.55C583.56,115.23,523.44,140.78,524.6,187.28C526.25,253.28,571.59,279.36,561.73,315.98C556.17,336.64,498.41,385.89,483.35,366.31C468.45,346.93,495.81,341.05,508.93,344.03C548.39,353,543.77,402.23,518.83,423.23C502.06,437.35,482.69,444.53,461.07,445.51C449.73,446.02,435.51,445.52,427.25,436.43C414.28,422.17,417.25,394.76,413.22,377.03C405.27,342.04,363.11,316.78,329.07,326.71C284.58,339.68,282.76,421.48,310.92,449.63C324.58,463.29,350.01,460.68,356.3,440.56C358.1,434.78,353.59,428,351.35,423.23C337.97,394.82,321.36,372.83,287.82,370.43C258.37,368.33,224.53,374.89,196.24,382.81C155.34,394.26,90.98,441.78,50.21,405.08C22.95,380.55,61.55,322.53,85.69,308.55C114.32,291.98,149.71,304.32,180.57,301.13C226.99,296.33,317.86,243.8,322.47,193.05C324.95,165.79,298.66,148.92,274.62,144.37C215.32,133.16,151.16,142.17,93.11,121.27C58.91,108.96,75.2,61.18,103.41,47.86C186.88,8.44,279.13,62.98,353.82,92.4C382.82,103.82,475.92,92.4,422.93,-15.83' fill='none' stroke='url(%23eAMJOgF4ve63-stroke)' stroke-width='4' stroke-linecap='round' stroke-dasharray='0.01,72'/%3E%3Cpath id='eAMJOgF4ve64' d='M-28.18,160.48C-19.49,108.34,109.34,30.07,136.84,75.9C162.16,118.09,66.12,202.78,93.94,236.78C102.81,247.62,182.09,231.25,197.07,230.18C279.99,224.25,360.83,241.38,428.07,292.88C451.91,311.13,493.12,347.59,475.92,381.98C469.25,395.33,451.77,401.96,438.8,406.73C374.56,430.4,264.68,427.71,240.79,346.51C232.99,319.98,234.38,295.92,250.69,273.08C283.55,227.08,347.8,219.41,378.57,173.25C419.06,112.51,369.59,47.24,301.02,52.8C263.08,55.87,229.93,127.44,273.79,145.2C335.04,169.99,400.1,133.91,463.55,182.33C502.27,211.88,475.01,274.09,512.23,303.6C532.68,319.83,594.83,317.46,584,358.06C565.54,427.29,488.39,392.06,442.1,382.81C385.73,371.53,363.89,350.98,321.65,315.98C306.66,303.56,290.1,293.51,276.27,279.68C263.8,267.21,254.15,251.23,238.32,242.55C209.06,226.51,165.91,237.61,138.49,253.28C43.29,307.68,89.63,370.55,173.97,390.23C220.75,401.15,301.02,431.98,356.3,524.68' opacity='0.2' fill='none' stroke='url(%23eAMJOgF4ve64-stroke)' stroke-width='20' stroke-linecap='round' stroke-dasharray='0.01,500'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            color: var(--text-main);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        .container {
+            width: 460px;
+            max-width: 96vw;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 12px 14px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        h2 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            background: linear-gradient(to right, #BA68C8, #4FC3F7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            flex: 1;
+        }
+
+        .app-btn {
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            padding: 7px 11px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .app-btn:hover { background: rgba(255, 255, 255, 0.13); transform: translateY(-1px); }
+        .app-btn:active { transform: scale(0.97); }
+        .app-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+        }
+
+        .status-pill {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .status-pill.ok {
+            background: rgba(0, 230, 118, 0.14);
+            color: var(--emerald);
+            border-color: rgba(0, 230, 118, 0.35);
+        }
+        .status-pill.err {
+            background: rgba(255, 77, 77, 0.15);
+            color: #ff6b6b;
+            border-color: rgba(255, 77, 77, 0.35);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 6px;
+        }
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .tag {
+            font-size: 9px;
+            font-weight: 700;
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--cyan);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 1px 6px;
+            border-radius: 5px;
+        }
+
+        /* Source tabs & quick lists */
+        .seg-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .seg-btn {
+            padding: 9px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--card-inner);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .seg-btn.active-zing {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(99, 102, 241, 0.28));
+            border-color: rgba(168, 85, 247, 0.65);
+            color: #fff;
+            box-shadow: 0 0 14px rgba(168, 85, 247, 0.25);
+        }
+        .seg-btn.active-yt {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.28), rgba(56, 189, 248, 0.2));
+            border-color: rgba(248, 113, 113, 0.65);
+            color: #fff;
+            box-shadow: 0 0 14px rgba(239, 68, 68, 0.22);
+        }
+
+        .subpill-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .subpill {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .subpill.active {
+            background: rgba(56, 189, 248, 0.16);
+            color: var(--cyan);
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+
+        /* Search Input Bar */
+        .search-row {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+        }
+        .input-wrap {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+        .search-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 12px;
+            color: #fff;
+            padding: 10px 30px 10px 12px;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-input:focus {
+            border-color: var(--cyan);
+        }
+        .clear-x {
+            position: absolute;
+            right: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            border: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 12px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Keyword History Chips */
+        .kw-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            max-height: 112px;
+            overflow-y: auto;
+        }
+        .kw-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            padding: 4px 8px 4px 10px;
+            font-size: 11px;
+            color: #e2e8f0;
+            cursor: pointer;
+            transition: 0.2s;
+            max-width: 100%;
+        }
+        .kw-chip:hover {
+            border-color: var(--cyan);
+            background: rgba(56, 189, 248, 0.12);
+        }
+        .kw-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 180px;
+        }
+        .kw-del {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 2px;
+        }
+        .kw-del:hover { color: #ff6b6b; }
+
+        /* Search Results */
+        .results-scroll {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            max-height: 340px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+        .track-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-inner);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 7px 9px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .track-item:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+        .track-item.playing {
+            border-color: var(--emerald);
+            background: linear-gradient(90deg, rgba(0, 230, 118, 0.12), rgba(56, 189, 248, 0.08));
+        }
+        .track-thumb {
+            width: 48px;
+            height: 48px;
+            border-radius: 9px;
+            object-fit: cover;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            flex-shrink: 0;
+        }
+        .track-meta {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .track-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .track-sub {
+            font-size: 10px;
+            color: var(--text-muted);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .play-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            font-size: 12px;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Sticky Remote Player Deck */
+        .player-deck {
+            position: sticky;
+            bottom: 8px;
+            z-index: 50;
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            background: rgba(11, 17, 36, 0.86);
+        }
+        .np-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .np-info { flex: 1; min-width: 0; }
+        .np-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .np-sub {
+            font-size: 10px;
+            color: var(--text-muted);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .prog-track {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .prog-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--cyan), var(--emerald));
+            transition: width 0.35s linear;
+        }
+        .ctrl-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 7px;
+        }
+        .ctrl-btn {
+            padding: 9px 6px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .ctrl-stop {
+            background: rgba(255, 77, 77, 0.14);
+            border-color: rgba(255, 77, 77, 0.35);
+            color: #ff7b7b;
+        }
+        .vol-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .smart-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.15);
+            outline: none;
+        }
+        .smart-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            border: 2px solid #fff;
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+        }
+        .extra-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .empty-hint {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            padding: 14px 6px;
+        }
+        .toast {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            background: rgba(15, 23, 42, 0.94);
+            color: #fff;
+            border: 1px solid var(--cyan);
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            display: none;
+        }
+        .spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid #fff;
+            border-top-color: transparent;
+            border-radius: 50%;
+            display: none;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div id="toast" class="toast"></div>
+
+    <div class="container">
+        <!-- Header Card -->
+        <div class="section-card">
+            <div class="topbar">
+                <button class="app-btn" onclick="location.href='/'">← Home</button>
+                <h2>MAGIC PLAYER</h2>
+                <span id="wsBadge" class="status-pill">Connecting</span>
+            </div>
+            <div style="display:flex; gap:7px; justify-content:space-between; align-items:center;">
+                <span id="wifiBadge" class="status-pill">WiFi: ...</span>
+                <button class="app-btn" onclick="location.href='/eq.html?v='+Date.now()">🎛 EQ</button>
+            </div>
+        </div>
+
+        <!-- Source & Search Card -->
+        <div class="section-card">
+            <div class="seg-row">
+                <button id="tabZing" class="seg-btn active-zing" onclick="selectSource(0)">🎵 ZingMP3</button>
+                <button id="tabYt" class="seg-btn" onclick="selectSource(1)">▶ YouTube</button>
+            </div>
+            <div id="ytSavedPills" class="subpill-row" style="display:none;">
+                <button id="pillSearch" class="subpill active" onclick="setListView('search')">🔍 Kết quả tìm</button>
+                <button id="pillWatched" class="subpill" onclick="loadSavedList('watched')">📜 Đã xem (32)</button>
+                <button id="pillBm" class="subpill" onclick="loadSavedList('bm')">⭐ Bookmark (20)</button>
+            </div>
+            <div class="search-row">
+                <div class="input-wrap">
+                    <input id="searchInput" class="search-input" type="text" maxlength="80" autocomplete="off"
+                        placeholder="Nhập tên bài hát / ca sĩ / video...">
+                    <button id="btnClear" class="clear-x" onclick="clearSearchBox()">×</button>
+                </div>
+                <button id="btnSearch" class="app-btn btn-primary" style="padding:10px 14px;" onclick="submitSearch()">
+                    <span id="searchSpin" class="spinner"></span>
+                    <span id="searchBtnTxt">Tìm</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Shared Keyword History Card -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-title">🕒 Lịch sử từ khóa <span id="kwCount" class="tag">0/32</span></span>
+                <span style="font-size:10px; color:var(--text-muted);">Chạm để tìm • × để xóa</span>
+            </div>
+            <div id="kwList" class="kw-list">
+                <div class="empty-hint">Chưa có từ khóa nào</div>
+            </div>
+        </div>
+
+        <!-- Results / Saved Items Card -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-title">
+                    <span id="resHeading">📋 Kết quả tìm kiếm</span>
+                    <span id="resCount" class="tag">0</span>
+                </span>
+                <button id="btnShuffleZing" class="app-btn" style="padding:4px 9px; font-size:10px; display:none;"
+                    onclick="playZingShuffle()">🔀 Phát Ngẫu Nhiên</button>
+            </div>
+            <div id="resultsList" class="results-scroll">
+                <div class="empty-hint">Gõ từ khóa ở trên để tìm nhạc trên ZingMP3 hoặc YouTube</div>
+            </div>
+        </div>
+
+        <!-- Sticky Remote Player Deck -->
+        <div class="section-card player-deck">
+            <div class="np-top">
+                <div class="np-info">
+                    <div id="npTitle" class="np-title">Chưa phát nhạc</div>
+                    <div id="npSub" class="np-sub">Sẵn sàng điều khiển từ xa</div>
+                </div>
+                <span id="npMode" class="tag" style="display:none;"></span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+                <div class="prog-track" style="flex:1;"><div id="npProg" class="prog-fill"></div></div>
+                <span id="npTime" style="font-size:10px; color:var(--text-muted); font-family:monospace;">00:00</span>
+            </div>
+            <div class="ctrl-row">
+                <button class="app-btn ctrl-btn" onclick="sendCtrl('prev', 0)">⏮ Trước</button>
+                <button id="btnPlayPause" class="app-btn ctrl-btn btn-primary" onclick="sendCtrl('toggle', 0)">⏯ Phát</button>
+                <button class="app-btn ctrl-btn" onclick="sendCtrl('next', 0)">⏭ Tiếp</button>
+                <button class="app-btn ctrl-btn ctrl-stop" onclick="sendCtrl('stop', 0)">⏹ Dừng</button>
+            </div>
+            <div class="vol-row">
+                <span style="font-size:12px;">🔊</span>
+                <input id="volSlider" class="smart-slider" type="range" min="0" max="32" value="16">
+                <span id="volVal" style="font-size:11px; color:var(--cyan); font-weight:700; min-width:34px; text-align:right;">50%</span>
+            </div>
+            <div id="ytExtraRow" class="extra-row" style="display:none;">
+                <button id="btnYtLayout" class="app-btn" style="flex:1;" onclick="sendCtrl('layout', -1)">🖥 Màn hình: Vid 1:1</button>
+                <button class="app-btn" onclick="sendCtrl('bookmark', 0)">⭐ Lưu Bookmark</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const FALLBACK_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%231e293b'/%3E%3Cpath d='M19 32V16l14-3v15' fill='none' stroke='%2338bdf8' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='32' r='3.5' fill='%2338bdf8'/%3E%3Ccircle cx='30' cy='29' r='3.5' fill='%23a855f7'/%3E%3C/svg%3E";
+        const YT_LAYOUTS = ['Vid Fit', 'Vid 1:1', 'Vid 4:3', 'Full EQ', 'Screen 1'];
+
+        let currentSrc = 0; // 0 = Zing, 1 = YouTube
+        let listViewMode = 'search'; // 'search' | 'watched' | 'bm'
+        let activeJobId = 0;
+        let pollTimer = null;
+        let ws = null;
+        let curStatus = { mode: 'IDLE', playing: false, paused: false, id: '', vol: 16 };
+        let lastResults = [];
+        let volDragging = false;
+        let volDebounce = null;
+        let toastTimer = null;
+
+        function showToast(msg, isErr) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.style.borderColor = isErr ? '#ff4d4d' : '#38bdf8';
+            el.style.display = 'block';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
+        }
+
+        function fmtSec(sec) {
+            sec = Math.max(0, Math.floor(sec || 0));
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+
+        function escHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+        }
+
+        function selectSource(src) {
+            currentSrc = src;
+            document.getElementById('tabZing').className = 'seg-btn' + (src === 0 ? ' active-zing' : '');
+            document.getElementById('tabYt').className = 'seg-btn' + (src === 1 ? ' active-yt' : '');
+            document.getElementById('ytSavedPills').style.display = (src === 1) ? 'flex' : 'none';
+            if (src === 0) {
+                listViewMode = 'search';
+                fetchResults();
+            } else {
+                setListView(listViewMode);
+            }
+        }
+
+        function setListView(mode) {
+            listViewMode = mode;
+            document.getElementById('pillSearch').className = 'subpill' + (mode === 'search' ? ' active' : '');
+            document.getElementById('pillWatched').className = 'subpill' + (mode === 'watched' ? ' active' : '');
+            document.getElementById('pillBm').className = 'subpill' + (mode === 'bm' ? ' active' : '');
+            if (mode === 'search') {
+                fetchResults();
+            } else {
+                loadSavedList(mode);
+            }
+        }
+
+        function clearSearchBox() {
+            const inp = document.getElementById('searchInput');
+            inp.value = '';
+            document.getElementById('btnClear').style.display = 'none';
+            inp.focus();
+        }
+
+        function setSearchBusy(busy) {
+            document.getElementById('btnSearch').disabled = busy;
+            document.getElementById('searchSpin').style.display = busy ? 'inline-block' : 'none';
+            document.getElementById('searchBtnTxt').textContent = busy ? 'Đang tìm' : 'Tìm';
+        }
+
+        async function postForm(url, params) {
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+                body: new URLSearchParams(params)
+            });
+            return res.json();
+        }
+
+        async function submitSearch(overrideQuery) {
+            const inp = document.getElementById('searchInput');
+            const q = (overrideQuery !== undefined ? overrideQuery : inp.value).trim();
+            if (!q) {
+                showToast('Vui lòng nhập từ khóa cần tìm!', true);
+                inp.focus();
+                return;
+            }
+            inp.value = q;
+            document.getElementById('btnClear').style.display = 'flex';
+            if (currentSrc === 1) {
+                listViewMode = 'search';
+                document.getElementById('pillSearch').className = 'subpill active';
+                document.getElementById('pillWatched').className = 'subpill';
+                document.getElementById('pillBm').className = 'subpill';
+            }
+
+            setSearchBusy(true);
+            document.getElementById('resultsList').innerHTML = '<div class="empty-hint">ESP32 đang tìm trên ' + (currentSrc === 0 ? 'ZingMP3' : 'YouTube') + '...</div>';
+
+            try {
+                const data = await postForm('/save_media_search', { src: String(currentSrc), q });
+                if (!data.ok) {
+                    setSearchBusy(false);
+                    showToast('Lỗi gửi yêu cầu tìm kiếm', true);
+                    return;
+                }
+                activeJobId = data.job_id || 0;
+                startJobPolling();
+            } catch (e) {
+                setSearchBusy(false);
+                showToast('Không kết nối được ESP32!', true);
+            }
+        }
+
+        function startJobPolling() {
+            clearInterval(pollTimer);
+            const startTs = Date.now();
+            pollTimer = setInterval(async () => {
+                if (Date.now() - startTs > 25000) {
+                    clearInterval(pollTimer);
+                    setSearchBusy(false);
+                    showToast('Hết thời gian chờ kết quả!', true);
+                    return;
+                }
+                try {
+                    const r = await fetch('/get_media_results?t=' + Date.now());
+                    const data = await r.json();
+                    if (!data.busy && data.done_id >= activeJobId) {
+                        clearInterval(pollTimer);
+                        setSearchBusy(false);
+                        renderSearchResults(data);
+                        fetchKeywords();
+                    }
+                } catch (_) {}
+            }, 450);
+        }
+
+        async function fetchResults() {
+            try {
+                const r = await fetch('/get_media_results?t=' + Date.now());
+                const data = await r.json();
+                renderSearchResults(data);
+            } catch (_) {}
+        }
+
+        async function loadSavedList(kind) {
+            listViewMode = kind;
+            document.getElementById('pillSearch').className = 'subpill';
+            document.getElementById('pillWatched').className = 'subpill' + (kind === 'watched' ? ' active' : '');
+            document.getElementById('pillBm').className = 'subpill' + (kind === 'bm' ? ' active' : '');
+            document.getElementById('btnShuffleZing').style.display = 'none';
+            document.getElementById('resHeading').textContent = (kind === 'bm') ? '⭐ Bookmark YouTube' : '📜 Video đã xem';
+            try {
+                const r = await fetch('/get_media_history?kind=' + encodeURIComponent(kind) + '&t=' + Date.now());
+                const data = await r.json();
+                const items = data.items || [];
+                lastResults = items;
+                document.getElementById('resCount').textContent = String(items.length);
+                renderTrackCards(items, kind);
+            } catch (_) {
+                showToast('Lỗi tải danh sách đã lưu', true);
+            }
+        }
+
+        function renderSearchResults(data) {
+            if (listViewMode !== 'search' && currentSrc === 1) return;
+            const srcLabel = (data.src === 1) ? 'YouTube' : 'ZingMP3';
+            document.getElementById('resHeading').textContent = '📋 Kết quả ' + srcLabel;
+            const items = data.items || [];
+            lastResults = items;
+            document.getElementById('resCount').textContent = String(items.length);
+            document.getElementById('btnShuffleZing').style.display = (data.src === 0 && items.length > 1) ? 'inline-flex' : 'none';
+
+            if (data.err === 'NO_WIFI') {
+                document.getElementById('resultsList').innerHTML = '<div class="empty-hint">ESP32 chưa có kết nối WiFi Internet!</div>';
+                return;
+            }
+            if (items.length === 0) {
+                const hint = data.query ? `Không tìm thấy "${escHtml(data.query)}"` : 'Gõ từ khóa ở trên để tìm nhạc trên ZingMP3 hoặc YouTube';
+                document.getElementById('resultsList').innerHTML = `<div class="empty-hint">${hint}</div>`;
+                return;
+            }
+            renderTrackCards(items, 'search');
+        }
+
+        function renderTrackCards(items, listKind) {
+            const wrap = document.getElementById('resultsList');
+            if (!items.length) {
+                wrap.innerHTML = '<div class="empty-hint">Danh sách trống</div>';
+                return;
+            }
+            wrap.innerHTML = items.map((it, idx) => {
+                const isPlaying = (curStatus.playing && curStatus.id && curStatus.id === it.id);
+                const dur = it.d ? fmtSec(it.d) : '--:--';
+                const posTag = (listKind === 'bm' && it.pos > 0) ? ` • ⏱ Tiếp tục ${fmtSec(it.pos)}` : '';
+                const sub = (it.a ? escHtml(it.a) + ' • ' : '') + dur + posTag;
+                const thumb = it.th ? escHtml(it.th) : FALLBACK_SVG;
+                return `<div class="track-item${isPlaying ? ' playing' : ''}" onclick="playItem(${idx}, '${listKind}')">
+                    <img class="track-thumb" loading="lazy" src="${thumb}" onerror="this.onerror=null;this.src=FALLBACK_SVG;">
+                    <div class="track-meta">
+                        <div class="track-title">${escHtml(it.t || it.id)}</div>
+                        <div class="track-sub">${sub}</div>
+                    </div>
+                    <button class="play-badge" title="Phát bài này">${isPlaying ? '❚❚' : '▶'}</button>
+                </div>`;
+            }).join('');
+        }
+
+        async function playItem(idx, listKind) {
+            const it = lastResults[idx];
+            if (!it) return;
+            try {
+                await postForm('/save_media_play', {
+                    src: String(it.s !== undefined ? it.s : currentSrc),
+                    idx: String(it.i !== undefined ? it.i : idx),
+                    id: it.id || '',
+                    title: it.t || '',
+                    artist: it.a || '',
+                    dur: String(it.d || 0),
+                    rand: '0',
+                    pos: String(it.pos || 0),
+                    bm: (listKind === 'bm') ? '1' : '0',
+                    hist: (listKind === 'watched') ? '1' : '0'
+                });
+                showToast('Đang mở: ' + (it.t || it.id));
+                setTimeout(fetchStatus, 450);
+                setTimeout(fetchStatus, 1800);
+            } catch (_) {
+                showToast('Lỗi gửi lệnh phát!', true);
+            }
+        }
+
+        async function playZingShuffle() {
+            if (!lastResults.length) return;
+            try {
+                await postForm('/save_media_play', {
+                    src: '0', idx: '0', id: lastResults[0].id || '', rand: '1'
+                });
+                showToast('Đang phát ngẫu nhiên danh sách ZingMP3');
+                setTimeout(fetchStatus, 450);
+            } catch (_) {
+                showToast('Lỗi gửi lệnh phát ngẫu nhiên!', true);
+            }
+        }
+
+        async function fetchKeywords() {
+            try {
+                const r = await fetch('/get_media_history?kind=kw&t=' + Date.now());
+                const data = await r.json();
+                const items = data.items || [];
+                document.getElementById('kwCount').textContent = items.length + '/32';
+                const box = document.getElementById('kwList');
+                if (!items.length) {
+                    box.innerHTML = '<div class="empty-hint">Chưa có từ khóa nào</div>';
+                    return;
+                }
+                box.innerHTML = items.map((kw, idx) =>
+                    `<div class="kw-chip" data-kw="${escHtml(kw)}" onclick="submitSearch(this.dataset.kw)">
+                        <span class="kw-text">${escHtml(kw)}</span>
+                        <button class="kw-del" title="Xóa" onclick="event.stopPropagation();deleteKeyword(${idx})">×</button>
+                    </div>`
+                ).join('');
+            } catch (_) {}
+        }
+
+        async function deleteKeyword(idx) {
+            try {
+                await postForm('/save_media_ctrl', { cmd: 'del_kw', val: String(idx) });
+                setTimeout(fetchKeywords, 120);
+            } catch (_) {}
+        }
+
+        const MODE_LABELS = {
+            ZING: 'ZingMP3',
+            YOUTUBE: 'YouTube',
+            BT: 'Bluetooth',
+            CLOCK: 'Đồng hồ',
+            RADIO: 'Radio',
+            TRUYEN: 'Truyện',
+            SD_AUDIO: 'Thẻ nhớ'
+        };
+
+        async function sendCtrl(cmd, val) {
+            try {
+                await postForm('/save_media_ctrl', { cmd, val: String(val) });
+                if (cmd === 'bookmark') {
+                    showToast('Đã lưu Bookmark!');
+                    setTimeout(() => { if (listViewMode === 'bm') loadSavedList('bm'); }, 450);
+                }
+                setTimeout(fetchStatus, 220);
+                if (cmd === 'next' || cmd === 'prev' || cmd === 'layout') {
+                    setTimeout(fetchStatus, 1800);
+                }
+            } catch (_) {
+                if (ws && ws.readyState === WebSocket.OPEN) {
+                    ws.send('#M_WEB_CTRL$' + cmd + ':' + val);
+                    setTimeout(fetchStatus, 250);
+                } else {
+                    showToast('Lỗi gửi lệnh điều khiển!', true);
+                }
+            }
+        }
+
+        function applyStatusUi(st) {
+            if (!st) return;
+            const prevId = curStatus.id;
+            curStatus = st;
+
+            const wBadge = document.getElementById('wifiBadge');
+            wBadge.textContent = st.wifi ? 'WiFi: OK' : 'WiFi: Mất kết nối';
+            wBadge.className = 'status-pill ' + (st.wifi ? 'ok' : 'err');
+
+            const modeBadge = document.getElementById('npMode');
+            const modeLabel = MODE_LABELS[st.mode] || '';
+            if (modeLabel) {
+                modeBadge.textContent = modeLabel;
+                modeBadge.style.display = 'inline-block';
+            } else {
+                modeBadge.style.display = 'none';
+            }
+            document.getElementById('npTitle').textContent = st.title || 'Chưa phát nhạc';
+            document.getElementById('npSub').textContent = st.artist || (st.playing ? 'Đang phát trên thiết bị' : 'Chọn bài để phát hoặc điều khiển');
+
+            const pct = (st.dur > 0) ? Math.min(100, Math.round((st.elapsed * 100) / st.dur)) : 0;
+            document.getElementById('npProg').style.width = pct + '%';
+            document.getElementById('npTime').textContent = st.dur > 0 ? (fmtSec(st.elapsed) + '/' + fmtSec(st.dur)) : fmtSec(st.elapsed);
+
+            const pp = document.getElementById('btnPlayPause');
+            pp.textContent = (st.playing && !st.paused) ? '⏸ Tạm dừng' : '▶ Phát tiếp';
+
+            if (!volDragging && typeof st.vol === 'number') {
+                document.getElementById('volSlider').value = st.vol;
+                document.getElementById('volVal').textContent = Math.round((st.vol * 100) / 32) + '%';
+            }
+
+            const isYt = (st.mode === 'YOUTUBE');
+            document.getElementById('ytExtraRow').style.display = isYt ? 'flex' : 'none';
+            if (isYt) {
+                const layName = YT_LAYOUTS[st.yt_layout || 1] || 'Vid 1:1';
+                document.getElementById('btnYtLayout').textContent = '🖥 Màn hình: ' + layName;
+            }
+
+            if (prevId !== st.id && lastResults.length) {
+                renderTrackCards(lastResults, listViewMode);
+            }
+        }
+
+        async function fetchStatus() {
+            try {
+                const r = await fetch('/get_media_status?t=' + Date.now());
+                const st = await r.json();
+                applyStatusUi(st);
+            } catch (_) {}
+        }
+
+        function initWs() {
+            const badge = document.getElementById('wsBadge');
+            try {
+                ws = new WebSocket(`ws://${window.location.hostname}/ws`);
+            } catch (_) {
+                return;
+            }
+            ws.onopen = () => {
+                badge.textContent = 'WS: OK';
+                badge.className = 'status-pill ok';
+                ws.send('#M_WEB_ENTER$');
+            };
+            ws.onclose = () => {
+                badge.textContent = 'WS: Offline';
+                badge.className = 'status-pill err';
+                setTimeout(initWs, 2500);
+            };
+            ws.onmessage = (ev) => {
+                const msg = String(ev.data || '');
+                if (msg.startsWith('MEDIA_STATUS:')) {
+                    try { applyStatusUi(JSON.parse(msg.substring(13))); } catch (_) {}
+                } else if (msg.startsWith('MEDIA_RES:')) {
+                    const parts = msg.split(':');
+                    const jid = parseInt(parts[1] || '0', 10);
+                    if (jid >= activeJobId) {
+                        clearInterval(pollTimer);
+                        setSearchBusy(false);
+                        fetchResults();
+                    }
+                } else if (msg === 'MEDIA_KW_CHANGED') {
+                    fetchKeywords();
+                } else if (msg === 'MEDIA_BM_CHANGED') {
+                    if (listViewMode === 'bm') loadSavedList('bm');
+                }
+            };
+        }
+
+        // Bind events
+        (function setupEvents() {
+            const inp = document.getElementById('searchInput');
+            const clr = document.getElementById('btnClear');
+            inp.addEventListener('input', () => {
+                clr.style.display = inp.value.length ? 'flex' : 'none';
+            });
+            inp.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); submitSearch(); }
+            });
+
+            const vs = document.getElementById('volSlider');
+            vs.addEventListener('input', () => {
+                volDragging = true;
+                const v = parseInt(vs.value, 10);
+                document.getElementById('volVal').textContent = Math.round((v * 100) / 32) + '%';
+                clearTimeout(volDebounce);
+                volDebounce = setTimeout(() => sendCtrl('vol', v), 120);
+            });
+            vs.addEventListener('change', () => {
+                const v = parseInt(vs.value, 10);
+                clearTimeout(volDebounce);
+                sendCtrl('vol', v);
+                setTimeout(() => { volDragging = false; }, 250);
+            });
+
+            initWs();
+            fetch('/get_media_hello?t=' + Date.now()).then(r => r.json()).then(applyStatusUi).catch(() => {});
+            fetchKeywords();
+            fetchResults();
+            setInterval(() => {
+                if (!ws || ws.readyState !== WebSocket.OPEN) fetchStatus();
+            }, 2500);
+        })();
+    </script>
+</body>
+</html>
