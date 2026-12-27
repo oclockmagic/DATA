@@ -1,9 +1,13 @@
 {
-  "time": 1797957481,
+  "time": 1798397045,
   "data": [
     "index.html",
     "app.html",
     "set.html",
+    "clock.html",
+    "music.html",
+    "photoframe.html",
+    "play.html",
     "editclock.html",
     "editmusic.html",
     "search.html",

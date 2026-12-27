@@ -1,1019 +1,614 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=0.9,maximum-scale=1.0,user-scalable=no">
-    <meta name="author" content="Linh An">
-    <title>SEARCH &amp; PLAYER - MAGIC O'CLOCK</title>
-    <style>
-        :root {
-            --bg-dark: #06021d;
-            --primary: #6366f1;
-            --secondary: #a855f7;
-            --cyan: #38bdf8;
-            --emerald: #00e676;
-            --danger: #ff4d4d;
-            --card-bg: rgba(15, 23, 42, 0.56);
-            --card-border: rgba(255, 255, 255, 0.10);
-            --card-inner: rgba(0, 0, 0, 0.34);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            padding: 12px 10px 18px 10px;
-            background-color: var(--bg-dark);
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' id='eAMJOgF4ve61' viewBox='0 0 640 480' shape-rendering='geometricPrecision' text-rendering='geometricPrecision' style='background-color:rgb(6,2,29)'%3E%3Cstyle%3E%3C!%5BCDATA%5B%23eAMJOgF4ve62 %7Banimation: eAMJOgF4ve62_s_do 12000ms linear infinite normal forwards%7D@keyframes eAMJOgF4ve62_s_do %7B 0%25 %7Bstroke-dashoffset: 0%7D 100%25 %7Bstroke-dashoffset: 300%7D%7D %23eAMJOgF4ve63 %7Banimation: eAMJOgF4ve63_s_do 12000ms linear infinite normal forwards%7D@keyframes eAMJOgF4ve63_s_do %7B 0%25 %7Bstroke-dashoffset: 0%7D 100%25 %7Bstroke-dashoffset: 360%7D%7D %23eAMJOgF4ve64 %7Banimation: eAMJOgF4ve64_s_do 12000ms linear infinite normal forwards%7D@keyframes eAMJOgF4ve64_s_do %7B 0%25 %7Bstroke-dashoffset: 0%7D 100%25 %7Bstroke-dashoffset: 500%7D%7D %23eAMJOgF4ve65 %7Banimation: eAMJOgF4ve65_s_do 12000ms linear infinite normal forwards%7D@keyframes eAMJOgF4ve65_s_do %7B 0%25 %7Bstroke-dashoffset: 0%7D 100%25 %7Bstroke-dashoffset: 360%7D%7D%5D%5D%3E%3C/style%3E%3Cdefs%3E%3ClinearGradient id='eAMJOgF4ve62-stroke' x1='0' y1='0.5' x2='1' y2='0.5' spreadMethod='pad' gradientUnits='objectBoundingBox'%3E%3Cstop offset='0%25' stop-color='rgb(0,54,164)'/%3E%3Cstop offset='49%25' stop-color='rgb(106,35,100)'/%3E%3Cstop offset='100%25' stop-color='rgb(76,206,255)'/%3E%3C/linearGradient%3E%3ClinearGradient id='eAMJOgF4ve63-stroke' x1='0' y1='0.5' x2='1' y2='0.5' spreadMethod='pad' gradientUnits='objectBoundingBox'%3E%3Cstop offset='0%25' stop-color='rgb(255,255,255)'/%3E%3Cstop offset='48%25' stop-color='rgb(53,159,173)'/%3E%3Cstop offset='100%25' stop-color='rgb(175,172,122)'/%3E%3C/linearGradient%3E%3ClinearGradient id='eAMJOgF4ve64-stroke' x1='0' y1='0.5' x2='1' y2='0.5' spreadMethod='pad' gradientUnits='objectBoundingBox'%3E%3Cstop offset='0%25' stop-color='rgb(174,59,212)'/%3E%3Cstop offset='48%25' stop-color='rgb(43,196,195)'/%3E%3Cstop offset='100%25' stop-color='rgb(255,0,246)'/%3E%3C/linearGradient%3E%3ClinearGradient id='eAMJOgF4ve65-stroke' x1='0' y1='0.5' x2='1' y2='0.5' spreadMethod='pad' gradientUnits='objectBoundingBox'%3E%3Cstop offset='0%25' stop-color='rgb(255,255,255)'/%3E%3Cstop offset='48%25' stop-color='rgba(255,176,195,0.77)'/%3E%3Cstop offset='100%25' stop-color='rgba(255,255,255,0.52)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath id='eAMJOgF4ve62' d='M-28.18,236.78C-22.41,115.99,38.36,34.85,85.69,12.37C108.26,1.65,173.97,-28.61,211.09,56.92C233.14,107.73,222.3,173.14,192.94,209.55C180.87,224.52,153.37,253.7,131.06,242.55C101.64,227.84,116.11,176.64,126.11,154.27C147.51,106.44,210.91,48.61,268.02,67.65C341.23,92.05,235.73,215.21,272.97,252.45C329.07,308.55,352.08,178.5,396.72,173.25C431.4,169.17,433.48,234.61,512.23,253.28C599.24,273.9,661.79,187.65,640,147.67C596.38,67.65,512.53,103.63,480.88,147.67C424.67,225.87,486.66,336.32,395.07,403.43C337.65,445.51,251.97,417.58,192.94,366.31C94.89,281.14,16.93,270.27,-54.96,480' opacity='0.25' fill='none' stroke='url(%23eAMJOgF4ve62-stroke)' stroke-width='40' stroke-linecap='round' stroke-dasharray='0.01,300'/%3E%3Cpath id='eAMJOgF4ve63' d='M396.72,-4.3C420.88,-42.95,585.24,-26.55,584,77.55C583.56,115.23,523.44,140.78,524.6,187.28C526.25,253.28,571.59,279.36,561.73,315.98C556.17,336.64,498.41,385.89,483.35,366.31C468.45,346.93,495.81,341.05,508.93,344.03C548.39,353,543.77,402.23,518.83,423.23C502.06,437.35,482.69,444.53,461.07,445.51C449.73,446.02,435.51,445.52,427.25,436.43C414.28,422.17,417.25,394.76,413.22,377.03C405.27,342.04,363.11,316.78,329.07,326.71C284.58,339.68,282.76,421.48,310.92,449.63C324.58,463.29,350.01,460.68,356.3,440.56C358.1,434.78,353.59,428,351.35,423.23C337.97,394.82,321.36,372.83,287.82,370.43C258.37,368.33,224.53,374.89,196.24,382.81C155.34,394.26,90.98,441.78,50.21,405.08C22.95,380.55,61.55,322.53,85.69,308.55C114.32,291.98,149.71,304.32,180.57,301.13C226.99,296.33,317.86,243.8,322.47,193.05C324.95,165.79,298.66,148.92,274.62,144.37C215.32,133.16,151.16,142.17,93.11,121.27C58.91,108.96,75.2,61.18,103.41,47.86C186.88,8.44,279.13,62.98,353.82,92.4C382.82,103.82,475.92,92.4,422.93,-15.83' fill='none' stroke='url(%23eAMJOgF4ve63-stroke)' stroke-width='4' stroke-linecap='round' stroke-dasharray='0.01,72'/%3E%3Cpath id='eAMJOgF4ve64' d='M-28.18,160.48C-19.49,108.34,109.34,30.07,136.84,75.9C162.16,118.09,66.12,202.78,93.94,236.78C102.81,247.62,182.09,231.25,197.07,230.18C279.99,224.25,360.83,241.38,428.07,292.88C451.91,311.13,493.12,347.59,475.92,381.98C469.25,395.33,451.77,401.96,438.8,406.73C374.56,430.4,264.68,427.71,240.79,346.51C232.99,319.98,234.38,295.92,250.69,273.08C283.55,227.08,347.8,219.41,378.57,173.25C419.06,112.51,369.59,47.24,301.02,52.8C263.08,55.87,229.93,127.44,273.79,145.2C335.04,169.99,400.1,133.91,463.55,182.33C502.27,211.88,475.01,274.09,512.23,303.6C532.68,319.83,594.83,317.46,584,358.06C565.54,427.29,488.39,392.06,442.1,382.81C385.73,371.53,363.89,350.98,321.65,315.98C306.66,303.56,290.1,293.51,276.27,279.68C263.8,267.21,254.15,251.23,238.32,242.55C209.06,226.51,165.91,237.61,138.49,253.28C43.29,307.68,89.63,370.55,173.97,390.23C220.75,401.15,301.02,431.98,356.3,524.68' opacity='0.2' fill='none' stroke='url(%23eAMJOgF4ve64-stroke)' stroke-width='20' stroke-linecap='round' stroke-dasharray='0.01,500'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            background-size: cover;
-            color: var(--text-main);
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
-
-        .container {
-            width: 460px;
-            max-width: 96vw;
-            display: flex;
-            flex-direction: column;
-            gap: 11px;
-        }
-
-        .section-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            padding: 12px 14px;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-        }
-
-        .topbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        h2 {
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: 0.8px;
-            background: linear-gradient(to right, #BA68C8, #4FC3F7);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-align: center;
-            flex: 1;
-        }
-
-        .app-btn {
-            background: rgba(255, 255, 255, 0.07);
-            color: var(--text-main);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 10px;
-            padding: 7px 11px;
-            font-size: 11px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            white-space: nowrap;
-        }
-        .app-btn:hover { background: rgba(255, 255, 255, 0.13); transform: translateY(-1px); }
-        .app-btn:active { transform: scale(0.97); }
-        .app-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border: none;
-            box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
-        }
-
-        .status-pill {
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            padding: 3px 8px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text-muted);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-        .status-pill.ok {
-            background: rgba(0, 230, 118, 0.14);
-            color: var(--emerald);
-            border-color: rgba(0, 230, 118, 0.35);
-        }
-        .status-pill.err {
-            background: rgba(255, 77, 77, 0.15);
-            color: #ff6b6b;
-            border-color: rgba(255, 77, 77, 0.35);
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            padding-bottom: 6px;
-        }
-        .section-title {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .tag {
-            font-size: 9px;
-            font-weight: 700;
-            background: rgba(56, 189, 248, 0.12);
-            color: var(--cyan);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            padding: 1px 6px;
-            border-radius: 5px;
-        }
-
-        /* Source tabs & quick lists */
-        .seg-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-        .seg-btn {
-            padding: 9px 10px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: var(--card-inner);
-            color: var(--text-muted);
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .seg-btn.active-zing {
-            background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(99, 102, 241, 0.28));
-            border-color: rgba(168, 85, 247, 0.65);
-            color: #fff;
-            box-shadow: 0 0 14px rgba(168, 85, 247, 0.25);
-        }
-        .seg-btn.active-yt {
-            background: linear-gradient(135deg, rgba(239, 68, 68, 0.28), rgba(56, 189, 248, 0.2));
-            border-color: rgba(248, 113, 113, 0.65);
-            color: #fff;
-            box-shadow: 0 0 14px rgba(239, 68, 68, 0.22);
-        }
-
-        .subpill-row {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-        .subpill {
-            font-size: 10px;
-            font-weight: 600;
-            padding: 4px 9px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .subpill.active {
-            background: rgba(56, 189, 248, 0.16);
-            color: var(--cyan);
-            border-color: rgba(56, 189, 248, 0.45);
-        }
-
-        /* Search Input Bar */
-        .search-row {
-            display: flex;
-            gap: 7px;
-            align-items: center;
-        }
-        .input-wrap {
-            position: relative;
-            flex: 1;
-            display: flex;
-            align-items: center;
-        }
-        .search-input {
-            width: 100%;
-            background: rgba(0, 0, 0, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 12px;
-            color: #fff;
-            padding: 10px 30px 10px 12px;
-            font-size: 13px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-        .search-input:focus {
-            border-color: var(--cyan);
-        }
-        .clear-x {
-            position: absolute;
-            right: 8px;
-            background: rgba(255, 255, 255, 0.12);
-            color: #cbd5e1;
-            border: none;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            font-size: 12px;
-            cursor: pointer;
-            display: none;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Keyword History Chips */
-        .kw-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            max-height: 112px;
-            overflow-y: auto;
-        }
-        .kw-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 999px;
-            padding: 4px 8px 4px 10px;
-            font-size: 11px;
-            color: #e2e8f0;
-            cursor: pointer;
-            transition: 0.2s;
-            max-width: 100%;
-        }
-        .kw-chip:hover {
-            border-color: var(--cyan);
-            background: rgba(56, 189, 248, 0.12);
-        }
-        .kw-text {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            max-width: 180px;
-        }
-        .kw-del {
-            background: transparent;
-            border: none;
-            color: #94a3b8;
-            font-size: 12px;
-            line-height: 1;
-            cursor: pointer;
-            padding: 0 2px;
-        }
-        .kw-del:hover { color: #ff6b6b; }
-
-        /* Search Results */
-        .results-scroll {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-            max-height: 340px;
-            overflow-y: auto;
-            padding-right: 2px;
-        }
-        .track-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--card-inner);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 12px;
-            padding: 7px 9px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .track-item:hover {
-            background: rgba(255, 255, 255, 0.09);
-            border-color: rgba(56, 189, 248, 0.45);
-        }
-        .track-item.playing {
-            border-color: var(--emerald);
-            background: linear-gradient(90deg, rgba(0, 230, 118, 0.12), rgba(56, 189, 248, 0.08));
-        }
-        .track-thumb {
-            width: 48px;
-            height: 48px;
-            border-radius: 9px;
-            object-fit: cover;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            flex-shrink: 0;
-        }
-        .track-meta {
-            flex: 1;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-        .track-title {
-            font-size: 12px;
-            font-weight: 600;
-            color: #fff;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .track-sub {
-            font-size: 10px;
-            color: var(--text-muted);
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .play-badge {
-            width: 32px;
-            height: 32px;
-            border-radius: 9px;
-            border: none;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff;
-            font-size: 12px;
-            cursor: pointer;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Sticky Remote Player Deck */
-        .player-deck {
-            position: sticky;
-            bottom: 8px;
-            z-index: 50;
-            border: 1px solid rgba(56, 189, 248, 0.28);
-            background: rgba(11, 17, 36, 0.86);
-        }
-        .np-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .np-info { flex: 1; min-width: 0; }
-        .np-title {
-            font-size: 12px;
-            font-weight: 700;
-            color: #fff;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .np-sub {
-            font-size: 10px;
-            color: var(--text-muted);
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .prog-track {
-            width: 100%;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-        .prog-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--cyan), var(--emerald));
-            transition: width 0.35s linear;
-        }
-        .ctrl-row {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 7px;
-        }
-        .ctrl-btn {
-            padding: 9px 6px;
-            border-radius: 10px;
-            font-size: 12px;
-            font-weight: 700;
-        }
-        .ctrl-stop {
-            background: rgba(255, 77, 77, 0.14);
-            border-color: rgba(255, 77, 77, 0.35);
-            color: #ff7b7b;
-        }
-        .vol-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .smart-slider {
-            flex: 1;
-            -webkit-appearance: none;
-            appearance: none;
-            height: 6px;
-            border-radius: 4px;
-            background: rgba(255, 255, 255, 0.15);
-            outline: none;
-        }
-        .smart-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
-            border: 2px solid #fff;
-            cursor: pointer;
-            box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
-        }
-        .extra-row {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .empty-hint {
-            text-align: center;
-            font-size: 11px;
-            color: var(--text-muted);
-            padding: 14px 6px;
-        }
-        .toast {
-            position: fixed;
-            top: 16px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 9999;
-            background: rgba(15, 23, 42, 0.94);
-            color: #fff;
-            border: 1px solid var(--cyan);
-            padding: 9px 18px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            display: none;
-        }
-        .spinner {
-            width: 14px;
-            height: 14px;
-            border: 2px solid #fff;
-            border-top-color: transparent;
-            border-radius: 50%;
-            display: none;
-            animation: spin 0.8s linear infinite;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 8px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MagicBox · Media Center</title>
+<style>
+:root{--bg:#090d16;--c1:#111827;--c2:#182235;--bdr:rgba(255,255,255,.08);--bdr2:rgba(255,255,255,.15);--pri:#10b981;--pri-ink:#03150e;--tit:#38bdf8;--acc:#facc15;--txt:#f1f5f9;--mut:#94a3b8;--err:#f43f5e}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:960px;margin:0 auto;padding:12px 12px 84px;display:flex;flex-direction:column;gap:12px}
+.wrap>*,.layout>*,.card>*,.hpane>*,.seg2>*,.ctrl-row>*{min-width:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}
+.tb-l{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.tb-l h1{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-nav{display:none}
+.tb-r{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.tbtn,.pill{height:34px;padding:0 11px;border-radius:10px;background:var(--c1);border:1px solid var(--bdr);color:var(--txt);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.logo{display:none}
+.tbtn:hover,.app-btn:hover{border-color:var(--bdr2)}
+.pill{border-radius:999px;font-size:11px;color:var(--mut);flex-shrink:0}
+.ico16{width:15px;height:15px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.conn-dot{width:7px;height:7px;border-radius:50%;background:#64748b;display:inline-block;flex-shrink:0}
+.conn-dot.ok{background:var(--pri)}
+.conn-dot.warn{background:var(--acc)}
+.conn-dot.err{background:var(--err)}
+.warn-bar{font-size:12px;font-weight:600;color:#fca5a5;background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.3);border-radius:10px;padding:8px 12px;text-align:center}
+.warn-bar.wifi{color:#fde68a;background:rgba(250,204,21,.1);border-color:rgba(250,204,21,.3)}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--c1);padding:4px;border-radius:12px;border:1px solid var(--bdr);width:100%}
+.htab{height:36px;padding:0 2px;border:none;border-radius:9px;background:transparent;color:var(--mut);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.htab.act{background:var(--pri);color:var(--pri-ink)}
+.layout{display:grid;grid-template-columns:1fr;gap:12px}
+.hpane{display:none;flex-direction:column;gap:12px}
+.hpane.act{display:flex}
+.card{background:var(--c1);border:1px solid var(--bdr);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;width:100%}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card-t{font-size:13px;font-weight:700;color:var(--tit);display:inline-flex;align-items:center;gap:6px}
+.tag{font-size:10px;font-weight:700;background:rgba(56,189,248,.12);color:var(--tit);border:1px solid rgba(56,189,248,.25);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.seg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg-btn{height:36px;border-radius:10px;border:1px solid var(--bdr);background:var(--c2);color:var(--mut);font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.seg-btn.active-zing{background:rgba(168,85,247,.2);border-color:#c084fc;color:#fff}
+.seg-btn.active-yt{background:rgba(239,68,68,.2);border-color:#f87171;color:#fff}
+.subpill-row{display:flex;gap:6px;flex-wrap:wrap}
+.subpill{font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--bdr);background:var(--c2);color:var(--mut);cursor:pointer;white-space:nowrap}
+.subpill.active{background:rgba(56,189,248,.15);color:var(--tit);border-color:var(--tit)}
+.search-row{display:flex;gap:8px;align-items:center}
+.input-wrap{position:relative;flex:1;min-width:0;display:flex;align-items:center}
+.search-input{width:100%;min-width:0;height:36px;background:var(--c2);border:1px solid var(--bdr);border-radius:10px;color:#fff;padding:0 32px 0 12px;font-size:13px;outline:none}
+.search-input:focus{border-color:var(--tit)}
+.clear-x{position:absolute;right:8px;background:rgba(255,255,255,.12);color:#cbd5e1;border:none;width:20px;height:20px;border-radius:50%;font-size:12px;cursor:pointer;display:none;align-items:center;justify-content:center}
+.kw-bar{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.kw-bar::-webkit-scrollbar{display:none}
+.kw-bar.exp{flex-wrap:wrap;overflow-x:visible}
+.kw-chip{display:inline-flex;align-items:center;gap:5px;background:var(--c2);border:1px solid var(--bdr);border-radius:999px;padding:4px 8px 4px 10px;font-size:11px;color:var(--txt);cursor:pointer;white-space:nowrap}
+.kw-del{background:transparent;border:none;color:var(--mut);font-size:12px;cursor:pointer}
+.results-scroll{display:flex;flex-direction:column;gap:7px;max-height:420px;overflow-y:auto;padding-right:2px}
+.track-item{display:flex;align-items:center;gap:10px;background:var(--c2);border:1px solid var(--bdr);border-radius:11px;padding:8px 10px;cursor:pointer;min-width:0}
+.track-item.playing{border-color:var(--pri);background:rgba(16,185,129,.12)}
+.track-thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#090d16;border:1px solid var(--bdr);flex-shrink:0}
+.thumb-box{position:relative;width:44px;height:44px;border-radius:8px;background:#090d16;border:1px solid var(--bdr);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.thumb-box svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.thumb-box canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;border-radius:7px}
+.track-meta{flex:1;min-width:0}
+.track-title{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track-sub{font-size:11px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.play-badge{width:32px;height:32px;border-radius:9px;border:none;background:var(--pri);color:var(--pri-ink);font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.empty-hint{text-align:center;font-size:12px;color:var(--mut);padding:18px 6px}
+.app-btn{height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--bdr);background:var(--c2);color:var(--txt);font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;white-space:nowrap;font-family:inherit}
+.app-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--pri);color:var(--pri-ink);border-color:transparent}
+.ctrl-stop{border-color:rgba(244,63,94,.45);color:#fda4af}
+.np-box{background:var(--c2);border:1px solid var(--bdr);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.np-title{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-sub{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog-track{height:4px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.prog-fill{height:100%;width:0;background:var(--pri)}
+.ctrl-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.vol-row{display:flex;align-items:center;gap:10px;font-size:12px;background:var(--c2);border:1px solid var(--bdr);border-radius:10px;padding:7px 11px}
+.smart-slider{flex:1;min-width:0;accent-color:var(--pri);cursor:pointer}
+.scr-select{width:100%;min-width:0;height:36px;background:var(--c2);border:1px solid var(--bdr);border-radius:10px;color:var(--txt);padding:0 10px;font-size:12px;outline:none}
+.sd-up{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+input[type=file]{width:100%;min-width:0;padding:6px 8px;background:var(--c2);border:1px solid var(--bdr);border-radius:10px;font-size:12px;color:var(--mut)}
+.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.spinner{display:none;width:12px;height:12px;border:2px solid var(--pri-ink);border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(13,17,27,.97);border-top:1px solid var(--bdr);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bnav a{text-decoration:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:600;padding:4px 0}
+.bnav a.act{color:var(--pri)}
+.bnav svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid var(--pri);color:#fff;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;display:none;z-index:1000;max-width:90vw;text-align:center}
+@media(min-width:860px){
+  .wrap{padding:20px 20px 40px;gap:14px}
+  .bnav,.mob-home{display:none}
+  .logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#38bdf8,#6366f1);display:flex;align-items:center;justify-content:center;color:#051024;flex-shrink:0}
+  .tb-nav{display:flex;align-items:center;gap:3px;background:var(--c1);border:1px solid var(--bdr);padding:3px;border-radius:11px}
+  .tb-nav a{text-decoration:none;height:28px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:600;color:var(--mut);display:inline-flex;align-items:center;white-space:nowrap}
+  .tb-nav a:hover{color:var(--txt)}
+  .tb-nav a.act{background:var(--pri);color:var(--pri-ink)}
+  .layout{grid-template-columns:1.25fr .75fr;align-items:start}
+  .deck{position:sticky;top:18px}
+}
+</style>
 </head>
 <body>
-    <div id="toast" class="toast"></div>
+<div id="toast" class="toast"></div>
+<div class="wrap">
+  <header class="topbar">
+    <div class="tb-l">
+      <a class="tbtn mob-home" href="/"><svg class="ico16" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a>
+      <div class="logo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/></svg></div>
+      <h1>Media Hub</h1>
+    </div>
+    <nav class="tb-nav">
+      <a href="/">Home</a>
+      <a href="/search.html" class="act">Media</a>
+      <a href="/clock.html">Giao diện</a>
+      <a href="/play.html">Giải trí</a>
+      <a href="/set.html">Cài đặt</a>
+    </nav>
+    <div class="tb-r">
+      <a class="tbtn" href="/eq.html"><svg class="ico16" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>DSP EQ</a>
+      <span class="pill"><span id="connDot" class="conn-dot"></span><span>WS</span></span>
+    </div>
+  </header>
 
-    <div class="container">
-        <!-- Header Card -->
-        <div class="section-card">
-            <div class="topbar">
-                <button class="app-btn" onclick="location.href='/'">← Home</button>
-                <h2>MAGIC PLAYER</h2>
-                <span id="wsBadge" class="status-pill">Connecting</span>
-            </div>
-            <div style="display:flex; gap:7px; justify-content:space-between; align-items:center;">
-                <span id="wifiBadge" class="status-pill">WiFi: ...</span>
-                <button class="app-btn" onclick="location.href='/eq.html?v='+Date.now()">🎛 EQ</button>
-            </div>
-        </div>
+    <div id="netWarnBar" class="warn-bar" style="display:none"></div>
 
-        <!-- Source & Search Card -->
-        <div class="section-card">
-            <div class="seg-row">
-                <button id="tabZing" class="seg-btn active-zing" onclick="selectSource(0)">🎵 ZingMP3</button>
-                <button id="tabYt" class="seg-btn" onclick="selectSource(1)">▶ YouTube</button>
-            </div>
-            <div id="ytSavedPills" class="subpill-row" style="display:none;">
-                <button id="pillSearch" class="subpill active" onclick="setListView('search')">🔍 Kết quả tìm</button>
-                <button id="pillWatched" class="subpill" onclick="loadSavedList('watched')">📜 Đã xem (32)</button>
-                <button id="pillBm" class="subpill" onclick="loadSavedList('bm')">⭐ Bookmark (20)</button>
-            </div>
-            <div class="search-row">
-                <div class="input-wrap">
-                    <input id="searchInput" class="search-input" type="text" maxlength="80" autocomplete="off"
-                        placeholder="Nhập tên bài hát / ca sĩ / video...">
-                    <button id="btnClear" class="clear-x" onclick="clearSearchBox()">×</button>
-                </div>
-                <button id="btnSearch" class="app-btn btn-primary" style="padding:10px 14px;" onclick="submitSearch()">
-                    <span id="searchSpin" class="spinner"></span>
-                    <span id="searchBtnTxt">Tìm</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Shared Keyword History Card -->
-        <div class="section-card">
-            <div class="section-header">
-                <span class="section-title">🕒 Lịch sử từ khóa <span id="kwCount" class="tag">0/32</span></span>
-                <span style="font-size:10px; color:var(--text-muted);">Chạm để tìm • × để xóa</span>
-            </div>
-            <div id="kwList" class="kw-list">
-                <div class="empty-hint">Chưa có từ khóa nào</div>
-            </div>
-        </div>
-
-        <!-- Results / Saved Items Card -->
-        <div class="section-card">
-            <div class="section-header">
-                <span class="section-title">
-                    <span id="resHeading">📋 Kết quả tìm kiếm</span>
-                    <span id="resCount" class="tag">0</span>
-                </span>
-                <button id="btnShuffleZing" class="app-btn" style="padding:4px 9px; font-size:10px; display:none;"
-                    onclick="playZingShuffle()">🔀 Phát Ngẫu Nhiên</button>
-            </div>
-            <div id="resultsList" class="results-scroll">
-                <div class="empty-hint">Gõ từ khóa ở trên để tìm nhạc trên ZingMP3 hoặc YouTube</div>
-            </div>
-        </div>
-
-        <!-- Sticky Remote Player Deck -->
-        <div class="section-card player-deck">
-            <div class="np-top">
-                <div class="np-info">
-                    <div id="npTitle" class="np-title">Chưa phát nhạc</div>
-                    <div id="npSub" class="np-sub">Sẵn sàng điều khiển từ xa</div>
-                </div>
-                <span id="npMode" class="tag" style="display:none;"></span>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-                <div class="prog-track" style="flex:1;"><div id="npProg" class="prog-fill"></div></div>
-                <span id="npTime" style="font-size:10px; color:var(--text-muted); font-family:monospace;">00:00</span>
-            </div>
-            <div class="ctrl-row">
-                <button class="app-btn ctrl-btn" onclick="sendCtrl('prev', 0)">⏮ Trước</button>
-                <button id="btnPlayPause" class="app-btn ctrl-btn btn-primary" onclick="sendCtrl('toggle', 0)">⏯ Phát</button>
-                <button class="app-btn ctrl-btn" onclick="sendCtrl('next', 0)">⏭ Tiếp</button>
-                <button class="app-btn ctrl-btn ctrl-stop" onclick="sendCtrl('stop', 0)">⏹ Dừng</button>
-            </div>
-            <div class="vol-row">
-                <span style="font-size:12px;">🔊</span>
-                <input id="volSlider" class="smart-slider" type="range" min="0" max="32" value="16">
-                <span id="volVal" style="font-size:11px; color:var(--cyan); font-weight:700; min-width:34px; text-align:right;">50%</span>
-            </div>
-            <div id="ytExtraRow" class="extra-row" style="display:none;">
-                <button id="btnYtLayout" class="app-btn" style="flex:1;" onclick="sendCtrl('layout', -1)">🖥 Màn hình: Vid 1:1</button>
-                <button class="app-btn" onclick="sendCtrl('bookmark', 0)">⭐ Lưu Bookmark</button>
-            </div>
-        </div>
+    <div class="seg">
+      <button class="htab act" onclick="openHub('online',this)">Online</button>
+      <button class="htab" onclick="openHub('radio',this)">Radio</button>
+      <button class="htab" onclick="openHub('truyen',this)">Truyện</button>
+      <button class="htab" onclick="openHub('sd',this)">Thẻ SD</button>
+      <button class="htab" onclick="openHub('recbt',this)">Rec/BT</button>
     </div>
 
-    <script>
-        const FALLBACK_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%231e293b'/%3E%3Cpath d='M19 32V16l14-3v15' fill='none' stroke='%2338bdf8' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='32' r='3.5' fill='%2338bdf8'/%3E%3Ccircle cx='30' cy='29' r='3.5' fill='%23a855f7'/%3E%3C/svg%3E";
-        const YT_LAYOUTS = ['Vid Fit', 'Vid 1:1', 'Vid 4:3', 'Full EQ', 'Screen 1'];
+    <div class="layout">
+      <!-- COT TRAI: NGUON PHAT -->
+      <div>
+        <div id="hub-online" class="hpane act">
+          <section class="card">
+            <div class="seg2">
+              <button id="tabZing" class="seg-btn active-zing" onclick="selectSource(0)">ZingMP3</button>
+              <button id="tabYt" class="seg-btn" onclick="selectSource(1)">YouTube</button>
+            </div>
+            <div class="search-row">
+              <div class="input-wrap">
+                <input id="searchInput" class="search-input" type="text" maxlength="80" autocomplete="off" placeholder="Tìm tên bài hát, ca sĩ hoặc video...">
+                <button id="btnClear" class="clear-x" onclick="clearSearchBox()">×</button>
+              </div>
+              <button id="btnSearch" class="app-btn btn-primary" style="padding:0 16px" onclick="submitSearch()">
+                <span id="searchSpin" class="spinner"></span><span id="searchBtnTxt">Tìm</span>
+              </button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+              <span style="font-size:11px;color:var(--mut);font-weight:600">Từ khóa gần đây (<span id="kwCount">0</span>)</span>
+              <button class="app-btn" style="height:26px;padding:0 9px;font-size:11px" onclick="toggleKwExp(this)">Mở rộng</button>
+            </div>
+            <div id="kwList" class="kw-bar"><span style="font-size:11px;color:var(--mut)">Chưa có từ khóa</span></div>
+          </section>
 
-        let currentSrc = 0; // 0 = Zing, 1 = YouTube
-        let listViewMode = 'search'; // 'search' | 'watched' | 'bm'
-        let activeJobId = 0;
-        let pollTimer = null;
-        let ws = null;
-        let curStatus = { mode: 'IDLE', playing: false, paused: false, id: '', vol: 16 };
-        let lastResults = [];
-        let volDragging = false;
-        let volDebounce = null;
-        let toastTimer = null;
+          <section class="card">
+            <div class="card-h">
+              <span class="card-t"><span id="resHeading">Kết quả tìm kiếm</span> <span id="resCount" class="tag">0</span></span>
+              <div class="row" style="gap:5px">
+                <div id="ytSavedPills" class="subpill-row" style="display:none">
+                  <button id="pillSearch" class="subpill active" onclick="setListView('search')">Tìm</button>
+                  <button id="pillWatched" class="subpill" onclick="loadSavedList('watched')">Đã xem</button>
+                  <button id="pillBm" class="subpill" onclick="loadSavedList('bm')">Bookmark</button>
+                </div>
+                <button id="btnShuffleZing" class="app-btn" style="height:30px;font-size:11px;display:none" onclick="playZingShuffle()">Ngẫu nhiên</button>
+              </div>
+            </div>
+            <div id="resultsList" class="results-scroll"><div class="empty-hint">Nhập từ khóa ở trên để tìm trên ZingMP3 hoặc YouTube</div></div>
+          </section>
+        </div>
 
-        function showToast(msg, isErr) {
-            const el = document.getElementById('toast');
-            el.textContent = msg;
-            el.style.borderColor = isErr ? '#ff4d4d' : '#38bdf8';
-            el.style.display = 'block';
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
-        }
+        <div id="hub-radio" class="hpane">
+          <section class="card">
+            <div class="card-h">
+              <span class="card-t">📻 Radio Online <span id="radPlaying" class="tag">--</span></span>
+              <div class="row" style="gap:5px">
+                <button class="app-btn" style="height:28px;font-size:11px" onclick="mAct('radio',{cmd:'refresh'},loadRadio)">↻ Nạp</button>
+                <button class="app-btn ctrl-stop" style="height:28px;font-size:11px" onclick="mAct('radio',{cmd:'stop'},loadRadio)">⏹ Dừng</button>
+              </div>
+            </div>
+            <div id="radList" class="results-scroll"><div class="empty-hint">Đang tải danh sách đài...</div></div>
+          </section>
+        </div>
 
-        function fmtSec(sec) {
-            sec = Math.max(0, Math.floor(sec || 0));
-            const m = Math.floor(sec / 60);
-            const s = sec % 60;
-            return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-        }
+        <div id="hub-truyen" class="hpane">
+          <section class="card">
+            <div class="card-h">
+              <span class="card-t">📖 Truyện Audio</span>
+              <div class="row" style="gap:5px">
+                <button class="app-btn" style="height:28px;font-size:11px" onclick="mAct('truyen',{cmd:'save_bm'},()=>loadTruyen('truyen_bm'))">⭐ Lưu</button>
+                <button class="app-btn ctrl-stop" style="height:28px;font-size:11px" onclick="mAct('truyen',{cmd:'stop'})">⏹ Dừng</button>
+              </div>
+            </div>
+            <div class="subpill-row">
+              <button class="subpill active" id="trTabCat" onclick="loadTruyen('truyen_cat')">Thể loại</button>
+              <button class="subpill" id="trTabChan" onclick="if(lastTruyenCat>=0)loadTruyen('truyen_chan',lastTruyenCat)">Bộ truyện</button>
+              <button class="subpill" id="trTabEp" onclick="loadTruyen('truyen_ep')">Tập</button>
+              <button class="subpill" id="trTabBm" onclick="loadTruyen('truyen_bm')">Bookmark</button>
+            </div>
+            <div id="trList" class="results-scroll"><div class="empty-hint">Đang tải kho truyện...</div></div>
+          </section>
+        </div>
 
-        function escHtml(str) {
-            return String(str || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-        }
+        <div id="hub-sd" class="hpane">
+          <section class="card">
+            <div class="card-h">
+              <span class="card-t">Thẻ nhớ SD <span id="sdPathLbl" class="tag">/</span></span>
+              <div class="row" style="gap:5px">
+                <button class="app-btn" style="height:30px;font-size:11px" onclick="sdUp()">Lên</button>
+                <button class="app-btn" style="height:30px;font-size:11px" onclick="sdScan(curSdPath)">Quét</button>
+              </div>
+            </div>
+            <div class="sd-up">
+              <input id="sdFileIn" type="file">
+              <button class="app-btn btn-primary" onclick="sdUpload()">Tải lên</button>
+            </div>
+            <div id="sdMeta" style="font-size:11px;color:var(--mut)"></div>
+            <div id="sdList" class="results-scroll"><div class="empty-hint">Đang quét thẻ nhớ...</div></div>
+          </section>
+        </div>
 
-        function selectSource(src) {
-            currentSrc = src;
-            document.getElementById('tabZing').className = 'seg-btn' + (src === 0 ? ' active-zing' : '');
-            document.getElementById('tabYt').className = 'seg-btn' + (src === 1 ? ' active-yt' : '');
-            document.getElementById('ytSavedPills').style.display = (src === 1) ? 'flex' : 'none';
-            if (src === 0) {
-                listViewMode = 'search';
-                fetchResults();
-            } else {
-                setListView(listViewMode);
-            }
-        }
+        <div id="hub-recbt" class="hpane">
+          <section class="card">
+            <div class="card-h">
+              <span class="card-t">Ghi âm WAV <span id="recStLbl" class="tag">Idle</span></span>
+              <button class="app-btn" style="height:30px;font-size:11px" onclick="mAct('rec',{cmd:'refresh'},loadRec)">Quét</button>
+            </div>
+            <div class="ctrl-row">
+              <button class="app-btn btn-primary" onclick="mAct('rec',{cmd:'start_rec'},loadRec)">Ghi</button>
+              <button class="app-btn" onclick="mAct('rec',{cmd:'stop_save'},loadRec)">Lưu</button>
+              <button class="app-btn ctrl-stop" onclick="mAct('rec',{cmd:'discard_rec'},loadRec)">Hủy</button>
+              <button class="app-btn ctrl-stop" onclick="mAct('rec',{cmd:'stop_play'},loadRec)">Dừng</button>
+            </div>
+            <div id="recList" class="results-scroll"><div class="empty-hint">Chưa có bản ghi nào</div></div>
+          </section>
 
-        function setListView(mode) {
-            listViewMode = mode;
-            document.getElementById('pillSearch').className = 'subpill' + (mode === 'search' ? ' active' : '');
-            document.getElementById('pillWatched').className = 'subpill' + (mode === 'watched' ? ' active' : '');
-            document.getElementById('pillBm').className = 'subpill' + (mode === 'bm' ? ' active' : '');
-            if (mode === 'search') {
-                fetchResults();
-            } else {
-                loadSavedList(mode);
-            }
-        }
+          <section class="card">
+            <div class="card-h"><span class="card-t">Loa Bluetooth</span></div>
+            <div class="seg2">
+              <button class="app-btn btn-primary" onclick="mAct('bt',{cmd:'enter'})">Vào Bluetooth</button>
+              <button class="app-btn ctrl-stop" onclick="mAct('bt',{cmd:'exit'})">Thoát Bluetooth</button>
+            </div>
+            <div class="ctrl-row">
+              <button class="app-btn" onclick="mAct('bt',{cmd:'prev'})">Trước</button>
+              <button class="app-btn" onclick="mAct('bt',{cmd:'play_pause'})">Play</button>
+              <button class="app-btn" onclick="mAct('bt',{cmd:'next'})">Tiếp</button>
+              <button class="app-btn" onclick="mAct('bt',{cmd:'vol_up'})">Vol+</button>
+            </div>
+          </section>
+        </div>
+      </div>
 
-        function clearSearchBox() {
-            const inp = document.getElementById('searchInput');
-            inp.value = '';
-            document.getElementById('btnClear').style.display = 'none';
-            inp.focus();
-        }
+      <!-- COT PHAI: REMOTE PLAYER -->
+      <section class="card deck">
+        <div class="card-h">
+          <span class="card-t">Điều khiển phát nhạc</span>
+          <span id="npMode" class="tag" style="display:none"></span>
+        </div>
+        <div class="np-box">
+          <div>
+            <div id="npTitle" class="np-title">Chưa phát nhạc</div>
+            <div id="npSub" class="np-sub">Sẵn sàng điều khiển từ xa</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="prog-track" style="flex:1"><div id="npProg" class="prog-fill"></div></div>
+            <span id="npTime" style="font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums">00:00</span>
+          </div>
+          <div class="ctrl-row">
+            <button class="app-btn" onclick="sendCtrl('prev',0)"><svg class="ico16" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg></button>
+            <button id="btnPlayPause" class="app-btn btn-primary" onclick="sendCtrl('toggle',0)">▶</button>
+            <button class="app-btn" onclick="sendCtrl('next',0)"><svg class="ico16" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
+            <button class="app-btn ctrl-stop" onclick="sendCtrl('stop',0)"><svg class="ico16" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg></button>
+          </div>
+        </div>
+        <div class="vol-row">
+          <svg class="ico16" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <input id="volSlider" class="smart-slider" type="range" min="0" max="32" value="16">
+          <span id="volVal" style="color:var(--acc);font-weight:700;min-width:36px;text-align:right">50%</span>
+        </div>
+        <div id="mediaExtraRow" style="display:none;flex-direction:column;gap:8px">
+          <select id="scrSelect" class="scr-select" onchange="onScreenSelectChange(this.value)"></select>
+          <button id="btnYtBookmark" class="app-btn" style="display:none;width:100%" onclick="sendCtrl('bookmark',0)">Lưu Bookmark YouTube</button>
+        </div>
+      </section>
+    </div>
+</div>
 
-        function setSearchBusy(busy) {
-            document.getElementById('btnSearch').disabled = busy;
-            document.getElementById('searchSpin').style.display = busy ? 'inline-block' : 'none';
-            document.getElementById('searchBtnTxt').textContent = busy ? 'Đang tìm' : 'Tìm';
-        }
+<nav class="bnav">
+  <a href="/"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a>
+  <a href="/search.html" class="act"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Media</a>
+  <a href="/clock.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>Giao diện</a>
+  <a href="/play.html"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="12" r="1"/></svg>Game</a>
+  <a href="/set.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1l2.1-2.1M17 7l2.1-2.1"/></svg>Cài đặt</a>
+</nav>
 
-        async function postForm(url, params) {
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-                body: new URLSearchParams(params)
-            });
-            return res.json();
-        }
+<script>
+const SCREEN_MODES_BY_PLAYER={
+  YOUTUBE:[{val:0,label:'Vid Fit (64x36)'},{val:1,label:'Vid 1:1 (64x64)'},{val:2,label:'Vid 4:3 (64x48)'},{val:3,label:'Full EQ (Audio)'},{val:4,label:'Screen 1 (Audio + Nền)'}],
+  ZING:[{val:0,label:'Full EQ (.mus)'},{val:1,label:'Screen 1 (Nền + Ảnh)'},{val:2,label:'Screen 2 (Nền + EQ)'},{val:3,label:'Screen 3 (Đen + Ảnh)'},{val:4,label:'Screen 4 (Tối giản EQ)'},{val:5,label:'Clock (Đồng hồ)'}],
+  SD_AUDIO:[{val:0,label:'Full EQ (.mus)'},{val:1,label:'Screen 1 (Nền + Ảnh)'},{val:2,label:'Screen 2 (Nền + EQ)'},{val:3,label:'Screen 3 (Đen + Ảnh)'},{val:4,label:'Screen 4 (Tối giản)'},{val:5,label:'Clock (Đồng hồ)'}],
+  BT:[{val:0,label:'Full EQ (.mus)'},{val:1,label:'Screen 1 (Nền + EQ)'},{val:2,label:'Screen 2 (Tối giản)'},{val:3,label:'Clock (Đồng hồ)'}],
+  RADIO:[{val:0,label:'Full EQ (.mus)'},{val:1,label:'Basic EQ'},{val:2,label:'Clock (Đồng hồ)'}],
+  TRUYEN:[{val:0,label:'Full EQ (.mus)'},{val:1,label:'Basic EQ'},{val:2,label:'Clock (Đồng hồ)'}]
+};
+let currentSrc=0,listViewMode='search',activeJobId=0,pollTimer=null,ws=null;
+let curStatus={mode:'IDLE',playing:false,paused:false,id:'',vol:16};
+let lastResults=[],volDragging=false,volDebounce=null,toastTimer=null,lastScrCfgKey='',scrSelectBusyUntil=0;
+let wsConnected=false,httpConnected=false,wifiInternetOk=null;
+let lastTruyenCat=0,curTruyenKind='truyen_cat',curSdPath='/',activeHub='online';
+let listPollTimer=null,listPollTries=0,storeBase='https://raw.githubusercontent.com/oclockmagic/SERVER/main/';
+let t4Ac=null,t4Q=[],t4Busy=0,sdAc=null,sdQ=[],sdBusy=0;
+function stopListPoll(){clearTimeout(listPollTimer);listPollTimer=null;}
+function schedListPoll(fn){stopListPoll();if(listPollTries>=22)return;listPollTries++;listPollTimer=setTimeout(fn,650);}
+function resolveT4(p){return (!p)?'':(/^https?:\/\//i.test(p)?p:(storeBase+String(p).replace(/^\/+/,'')));}
+function stopThumbs(){if(t4Ac){t4Ac.abort();t4Ac=null;}t4Q=[];t4Busy=0;if(sdAc){sdAc.abort();sdAc=null;}sdQ=[];sdBusy=0;}
+function pumpT4(){
+  const ac=t4Ac;if(!ac)return;
+  while(t4Busy<4&&t4Q.length){
+    const cv=t4Q.shift();t4Busy++;
+    fetch(cv.dataset.t4,{signal:ac.signal}).then(r=>r.ok?r.arrayBuffer():null).then(buf=>{
+      if(buf&&buf.byteLength>=3872&&!ac.signal.aborted){
+        const u=new Uint8Array(buf),out=new Uint8ClampedArray(44*44*4);let nz=false;
+        for(let i=0;i<1936;i++){const b0=u[i*2],b1=u[i*2+1],a=(b0&15)*17;if(a&&((b0>>4)|(b1&15)|(b1>>4)))nz=true;out[i*4]=(b0>>4)*17;out[i*4+1]=(b1&15)*17;out[i*4+2]=(b1>>4)*17;out[i*4+3]=a;}
+        if(nz)cv.getContext('2d').putImageData(new ImageData(out,44,44),0,0);
+      }
+    }).catch(()=>{}).finally(()=>{t4Busy--;pumpT4();});
+  }
+}
+function pumpSdRaw(){
+  const ac=sdAc;if(!ac)return;
+  while(sdBusy<2&&sdQ.length){
+    const cv=sdQ.shift();sdBusy++;
+    fetch('/api/sd/download?path='+encodeURIComponent(cv.dataset.sdraw),{signal:ac.signal}).then(r=>r.ok?r.arrayBuffer():null).then(buf=>{
+      if(buf&&buf.byteLength>=8192&&!ac.signal.aborted){
+        const u=new Uint8Array(buf),offB=buf.byteLength>=8196?4:0,out=new Uint8ClampedArray(64*64*4);let nz=0;
+        for(let i=0;i<4096;i++){const b1=u[offB+i*2],b2=u[offB+i*2+1],r=(b1>>4)*17,g=(b2&15)*17,b=(b2>>4)*17;if(r||g||b)nz=1;out[i*4]=r;out[i*4+1]=g;out[i*4+2]=b;out[i*4+3]=255;}
+        if(nz)cv.getContext('2d').putImageData(new ImageData(out,64,64),0,0);
+      }
+    }).catch(()=>{}).finally(()=>{sdBusy--;pumpSdRaw();});
+  }
+}
+function qT4(el){stopThumbs();t4Ac=new AbortController();el.querySelectorAll('canvas[data-t4]').forEach(cv=>{if(cv.dataset.t4)t4Q.push(cv);});pumpT4();}
+function qSdRaw(el){stopThumbs();sdAc=new AbortController();el.querySelectorAll('canvas[data-sdraw]').forEach(cv=>{if(cv.dataset.sdraw)sdQ.push(cv);});pumpSdRaw();}
+const SVG_RAD='<svg viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M14.1 19.1c3.9-3.9 3.9-10.3 0-14.2M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><circle cx="12" cy="12" r="2"/></svg>';
+const SVG_BOOK='<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
+const SVG_DIR='<svg viewBox="0 0 24 24" style="color:var(--acc)"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
+const SVG_AUD='<svg viewBox="0 0 24 24" style="color:var(--pri)"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+const SVG_VID='<svg viewBox="0 0 24 24" style="color:var(--tit)"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 16 12 10 15 10 9"/></svg>';
+const SVG_IMG='<svg viewBox="0 0 24 24" style="color:var(--tit)"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>';
+const SVG_CLK='<svg viewBox="0 0 24 24" style="color:var(--acc)"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>';
+const SVG_MIC='<svg viewBox="0 0 24 24" style="color:#fda4af"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>';
+const SVG_FILE='<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+function sdIco(t){return t===0?SVG_DIR:(t===2||t===3)?SVG_AUD:(t===4)?SVG_CLK:(t===5)?SVG_IMG:(t===6||t===7)?SVG_VID:SVG_FILE;}
 
-        async function submitSearch(overrideQuery) {
-            const inp = document.getElementById('searchInput');
-            const q = (overrideQuery !== undefined ? overrideQuery : inp.value).trim();
-            if (!q) {
-                showToast('Vui lòng nhập từ khóa cần tìm!', true);
-                inp.focus();
-                return;
-            }
-            inp.value = q;
-            document.getElementById('btnClear').style.display = 'flex';
-            if (currentSrc === 1) {
-                listViewMode = 'search';
-                document.getElementById('pillSearch').className = 'subpill active';
-                document.getElementById('pillWatched').className = 'subpill';
-                document.getElementById('pillBm').className = 'subpill';
-            }
+function toggleKwExp(b){const el=document.getElementById('kwList');const on=el.classList.toggle('exp');b.textContent=on?'Thu gọn':'Mở rộng';}
+function openHub(id,btn){
+  activeHub=id;stopListPoll();stopThumbs();listPollTries=0;
+  document.querySelectorAll('.hpane').forEach(p=>p.classList.remove('act'));
+  document.querySelectorAll('.htab').forEach(b=>b.classList.remove('act'));
+  document.getElementById('hub-'+id).classList.add('act');btn.classList.add('act');
+  if(id==='radio')loadRadio();else if(id==='truyen')loadTruyen(curTruyenKind,lastTruyenCat);else if(id==='sd')loadSd(curSdPath);else if(id==='recbt')loadRec();
+}
+function applySysTheme(){
+  fetch('/api/sys?t='+Date.now()).then(r=>r.json()).then(d=>{
+    if(!d.ok)return;
+    if(d.fw&&d.fw.store_base)storeBase=d.fw.store_base.replace(/\/+$/,'')+'/';
+    if(!d.theme||!d.theme.items)return;const tc=d.theme.items[d.theme.idx]||d.theme.items[0];if(!tc)return;
+    const rgb=a=>`rgb(${a[0]},${a[1]},${a[2]})`,lum=([r,g,b])=>0.299*r+0.587*g+0.114*b,st=document.documentElement.style;
+    st.setProperty('--pri',rgb(tc.p));st.setProperty('--pri-ink',lum(tc.p)>135?'#03150e':'#ffffff');st.setProperty('--tit',rgb(tc.t));st.setProperty('--acc',rgb(tc.a));
+  }).catch(()=>{});
+}
+function updateConnUi(){
+  const dot=document.getElementById('connDot'),warn=document.getElementById('netWarnBar'),devOk=wsConnected||httpConnected;
+  if(!devOk&&wifiInternetOk!==null){dot.className='conn-dot err';warn.className='warn-bar';warn.textContent='Mất kết nối ESP32 — đang thử lại...';warn.style.display='block';return;}
+  if(wifiInternetOk===false){dot.className='conn-dot warn';warn.className='warn-bar wifi';warn.textContent='ESP32 chưa có WiFi Internet (chỉ điều khiển cục bộ)';warn.style.display='block';return;}
+  warn.style.display='none';dot.className=devOk?'conn-dot ok':'conn-dot';
+}
+function showToast(msg,isErr){
+  const el=document.getElementById('toast');el.textContent=msg;el.style.borderColor=isErr?'#f43f5e':'var(--pri)';el.style.display='block';
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2200);
+}
+function fmtSec(sec){sec=Math.max(0,Math.floor(sec||0));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
+function escHtml(str){return String(str||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-            setSearchBusy(true);
-            document.getElementById('resultsList').innerHTML = '<div class="empty-hint">ESP32 đang tìm trên ' + (currentSrc === 0 ? 'ZingMP3' : 'YouTube') + '...</div>';
+async function mAct(kind,params,cb){
+  try{const r=await postForm('/api/media/action',Object.assign({kind},params));showToast(r.ok?'Đã gửi lệnh':'Lỗi lệnh',!r.ok);if(cb){listPollTries=0;setTimeout(cb,450);}}
+  catch(_){showToast('Lỗi kết nối ESP32',true);}
+}
+async function loadRadio(){
+  const el=document.getElementById('radList');
+  try{
+    const d=await fetch('/api/media/list?kind=radio&t='+Date.now(),{cache:'no-store'}).then(r=>r.json());
+    if(d.loading){el.innerHTML='<div class="empty-hint">Đang tải danh sách kênh Radio...</div>';if(activeHub==='radio')schedListPoll(loadRadio);return;}
+    stopListPoll();listPollTries=0;
+    if(d.err==='NO_WIFI'){el.innerHTML='<div class="empty-hint">ESP32 chưa kết nối WiFi!</div>';return;}
+    if(d.err==='LOAD_FAIL'){el.innerHTML='<div class="empty-hint">Không tải được danh sách Radio — bấm "↻ Nạp" để thử lại</div>';return;}
+    document.getElementById('radPlaying').textContent=d.playing||'Sẵn sàng';
+    const items=d.items||[];if(!items.length){el.innerHTML='<div class="empty-hint">Không có kênh Radio nào</div>';return;}
+    el.innerHTML=items.map(it=>`<div class="track-item" onclick="mAct('radio',{cmd:'play',idx:${it.idx}},loadRadio)"><div class="thumb-box">${SVG_RAD}${it.thumb?`<canvas width="44" height="44" data-t4="${escHtml(resolveT4(it.thumb))}"></canvas>`:''}</div><div class="track-meta"><div class="track-title">${escHtml(it.name)}</div><div class="track-sub">Đài #${it.idx+1}</div></div><button class="play-badge">▶</button></div>`).join('');
+    qT4(el);
+  }catch(_){el.innerHTML='<div class="empty-hint">Lỗi tải Radio</div>';}
+}
+async function loadTruyen(kind,cat){
+  curTruyenKind=kind;if(cat!==undefined)lastTruyenCat=cat;
+  ['trTabCat','trTabChan','trTabEp','trTabBm'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  document.getElementById(kind==='truyen_cat'?'trTabCat':kind==='truyen_chan'?'trTabChan':kind==='truyen_ep'?'trTabEp':'trTabBm').classList.add('active');
+  const el=document.getElementById('trList');
+  try{
+    const d=await fetch(`/api/media/list?kind=${encodeURIComponent(kind)}${cat!==undefined?'&cat='+cat:''}&t=`+Date.now(),{cache:'no-store'}).then(r=>r.json());
+    if(d.loading){el.innerHTML='<div class="empty-hint">Đang tải dữ liệu truyện...</div>';if(activeHub==='truyen')schedListPoll(()=>loadTruyen(curTruyenKind,lastTruyenCat));return;}
+    stopListPoll();listPollTries=0;
+    if(d.err==='NO_WIFI'){el.innerHTML='<div class="empty-hint">ESP32 chưa kết nối WiFi!</div>';return;}
+    if(d.err==='LOAD_FAIL'){el.innerHTML='<div class="empty-hint">Không tải được kho truyện — bấm Thể loại để thử lại</div>';return;}
+    const items=d.items||[];if(!items.length){el.innerHTML='<div class="empty-hint">Danh sách trống</div>';return;}
+    const tBox=(th,ico)=>`<div class="thumb-box">${ico}${th?`<canvas width="44" height="44" data-t4="${escHtml(resolveT4(th))}"></canvas>`:''}</div>`;
+    if(kind==='truyen_cat')el.innerHTML=items.map(it=>`<div class="track-item" onclick="listPollTries=0;loadTruyen('truyen_chan',${it.idx})">${tBox(it.thumb,SVG_DIR)}<div class="track-meta"><div class="track-title">${escHtml(it.title)}</div><div class="track-sub">${it.cc} bộ truyện</div></div><button class="play-badge">›</button></div>`).join('');
+    else if(kind==='truyen_chan')el.innerHTML=items.map(it=>`<div class="track-item" onclick="pickTruyenChan('${escHtml(it.id)}','${escHtml(it.title).replace(/'/g,"\\'")}')">${tBox(it.thumb,SVG_BOOK)}<div class="track-meta"><div class="track-title">${escHtml(it.title)}</div><div class="track-sub">ID: ${escHtml(it.id)}</div></div><button class="play-badge">›</button></div>`).join('');
+    else if(kind==='truyen_ep')el.innerHTML=items.map(it=>`<div class="track-item" onclick="mAct('truyen',{cmd:'play_ep',idx:${it.idx}})">${tBox(it.thumb||d.chan_thumb,SVG_AUD)}<div class="track-meta"><div class="track-title">${escHtml(it.title)}</div><div class="track-sub">Tập #${it.idx+1}</div></div><button class="play-badge">▶</button></div>`).join('');
+    else el.innerHTML=items.map(it=>`<div class="track-item">${tBox(it.thumb,SVG_BOOK)}<div class="track-meta" onclick="mAct('truyen',{cmd:'play_bm',idx:${it.idx}})"><div class="track-title">${escHtml(it.title)}</div><div class="track-sub">Vị trí: ${fmtSec(it.pos)}</div></div><button class="app-btn ctrl-stop" style="height:28px;font-size:11px" onclick="mAct('truyen',{cmd:'del_bm',idx:${it.idx}},()=>loadTruyen('truyen_bm'))">×</button></div>`).join('');
+    qT4(el);
+  }catch(_){el.innerHTML='<div class="empty-hint">Lỗi tải kho truyện</div>';}
+}
+function pickTruyenChan(id,name){curTruyenKind='truyen_ep';listPollTries=0;['trTabCat','trTabChan','trTabEp','trTabBm'].forEach(x=>document.getElementById(x).classList.remove('active'));document.getElementById('trTabEp').classList.add('active');document.getElementById('trList').innerHTML='<div class="empty-hint">Đang nạp danh sách tập...</div>';mAct('truyen',{cmd:'load_chan',id,name},()=>loadTruyen('truyen_ep'));}
+async function loadSd(path){
+  if(path)curSdPath=path;const el=document.getElementById('sdList');
+  try{
+    const d=await fetch('/api/media/list?kind=sd&path='+encodeURIComponent(curSdPath)+'&t='+Date.now(),{cache:'no-store'}).then(r=>r.json());
+    if(d.loading){el.innerHTML='<div class="empty-hint">Đang quét '+escHtml(curSdPath)+'...</div>';if(activeHub==='sd')schedListPoll(()=>loadSd(curSdPath));return;}
+    stopListPoll();listPollTries=0;
+    if(!d.mounted){el.innerHTML='<div class="empty-hint">Chưa gắn thẻ nhớ SD</div>';document.getElementById('sdMeta').textContent='';return;}
+    curSdPath=d.path||'/';document.getElementById('sdPathLbl').textContent=curSdPath;
+    document.getElementById('sdMeta').textContent=`Còn trống ${d.free_mb||0} MB / ${d.total_mb||0} MB`;
+    const items=d.items||[];if(!items.length){el.innerHTML='<div class="empty-hint">Thư mục trống</div>';return;}
+    el.innerHTML=items.map(it=>{
+      const full=(curSdPath==='/'?'':curSdPath)+'/'+it.name,isDir=(it.type===0),canCopy=(it.type===3||it.type===4||it.type===7);
+      const rawPath=(curSdPath==='/'?'':curSdPath)+'/'+it.name.replace(/\.[^.]+$/,'')+'.raw';
+      const sz=isDir?'Thư mục':(it.size>1048576?(it.size/1048576).toFixed(1)+' MB':Math.round(it.size/1024)+' KB');
+      const tb=`<div class="thumb-box">${sdIco(it.type)}${(!isDir&&it.th===1)?`<canvas width="64" height="64" data-sdraw="${escHtml(rawPath)}"></canvas>`:''}</div>`;
+      return `<div class="track-item">${tb}<div class="track-meta" onclick="mAct('sd',{cmd:'play',idx:${it.idx}},()=>{if(${isDir})loadSd('${escHtml(full).replace(/'/g,"\\'")}')})"><div class="track-title">${escHtml(it.disp||it.name)}</div><div class="track-sub">${sz}</div></div>${canCopy?`<button class="app-btn" style="height:28px;font-size:10px" onclick="mAct('sd',{cmd:'copy_nand',idx:${it.idx}})">📥 Flash</button>`:''}${!isDir?`<a class="app-btn" style="height:28px;font-size:11px" href="/api/sd/download?path=${encodeURIComponent(full)}">⬇</a>`:''}<button class="app-btn ctrl-stop" style="height:28px;font-size:11px" onclick="delSd(${it.idx},'${escHtml(it.name).replace(/'/g,"\\'")}')">×</button></div>`;
+    }).join('');
+    qSdRaw(el);
+  }catch(_){el.innerHTML='<div class="empty-hint">Lỗi đọc SD</div>';}
+}
+function sdScan(p){listPollTries=0;mAct('sd',{cmd:'cd',path:p||'/'},()=>loadSd(p));}
+function sdUp(){if(curSdPath==='/'||!curSdPath)return;const i=curSdPath.lastIndexOf('/');sdScan(i<=0?'/':curSdPath.substring(0,i));}
+function delSd(idx,nm){if(confirm('Xóa '+nm+' trên SD?'))mAct('sd',{cmd:'delete',idx},()=>loadSd(curSdPath));}
+async function sdUpload(){
+  const inp=document.getElementById('sdFileIn');if(!inp.files.length){showToast('Chọn file trước!',true);return;}
+  const fd=new FormData();fd.append('file',inp.files[0]);showToast('Đang tải lên SD...');
+  try{const r=await fetch('/api/sd/upload?dir='+encodeURIComponent(curSdPath),{method:'POST',body:fd}).then(x=>x.json());showToast(r.ok?'Đã tải lên SD!':'Thất bại',!r.ok);if(r.ok){inp.value='';sdScan(curSdPath);}}catch(_){showToast('Lỗi upload SD',true);}
+}
+async function loadRec(){
+  const el=document.getElementById('recList');
+  try{
+    const d=await fetch('/api/media/list?kind=rec&t='+Date.now(),{cache:'no-store'}).then(r=>r.json());
+    if(d.loading){el.innerHTML='<div class="empty-hint">Đang quét bản ghi /rec...</div>';if(activeHub==='recbt')schedListPoll(loadRec);return;}
+    stopListPoll();listPollTries=0;
+    document.getElementById('recStLbl').textContent=(d.mode===1)?'ĐANG GHI':(d.mode===2)?'PHÁT: '+(d.playing||''):'Sẵn sàng';
+    const items=d.items||[];if(!items.length){el.innerHTML='<div class="empty-hint">Chưa có bản ghi trong /rec</div>';return;}
+    el.innerHTML=items.map(nm=>`<div class="track-item${d.playing===nm?' playing':''}"><div class="thumb-box">${SVG_MIC}</div><div class="track-meta" onclick="mAct('rec',{cmd:'play',name:'${escHtml(nm).replace(/'/g,"\\'")}'},loadRec)"><div class="track-title">${escHtml(nm)}</div><div class="track-sub">WAV 16kHz Mono</div></div><a class="app-btn" style="height:28px;font-size:11px" href="/api/sd/download?path=${encodeURIComponent('/rec/'+nm)}">⬇</a><button class="app-btn ctrl-stop" style="height:28px;font-size:11px" onclick="if(confirm('Xóa ${escHtml(nm)}?'))mAct('rec',{cmd:'delete',name:'${escHtml(nm).replace(/'/g,"\\'")}'},loadRec)">×</button></div>`).join('');
+  }catch(_){}
+}
 
-            try {
-                const data = await postForm('/save_media_search', { src: String(currentSrc), q });
-                if (!data.ok) {
-                    setSearchBusy(false);
-                    showToast('Lỗi gửi yêu cầu tìm kiếm', true);
-                    return;
-                }
-                activeJobId = data.job_id || 0;
-                startJobPolling();
-            } catch (e) {
-                setSearchBusy(false);
-                showToast('Không kết nối được ESP32!', true);
-            }
-        }
-
-        function startJobPolling() {
-            clearInterval(pollTimer);
-            const startTs = Date.now();
-            pollTimer = setInterval(async () => {
-                if (Date.now() - startTs > 25000) {
-                    clearInterval(pollTimer);
-                    setSearchBusy(false);
-                    showToast('Hết thời gian chờ kết quả!', true);
-                    return;
-                }
-                try {
-                    const r = await fetch('/get_media_results?t=' + Date.now());
-                    const data = await r.json();
-                    if (!data.busy && data.done_id >= activeJobId) {
-                        clearInterval(pollTimer);
-                        setSearchBusy(false);
-                        renderSearchResults(data);
-                        fetchKeywords();
-                    }
-                } catch (_) {}
-            }, 450);
-        }
-
-        async function fetchResults() {
-            try {
-                const r = await fetch('/get_media_results?t=' + Date.now());
-                const data = await r.json();
-                renderSearchResults(data);
-            } catch (_) {}
-        }
-
-        async function loadSavedList(kind) {
-            listViewMode = kind;
-            document.getElementById('pillSearch').className = 'subpill';
-            document.getElementById('pillWatched').className = 'subpill' + (kind === 'watched' ? ' active' : '');
-            document.getElementById('pillBm').className = 'subpill' + (kind === 'bm' ? ' active' : '');
-            document.getElementById('btnShuffleZing').style.display = 'none';
-            document.getElementById('resHeading').textContent = (kind === 'bm') ? '⭐ Bookmark YouTube' : '📜 Video đã xem';
-            try {
-                const r = await fetch('/get_media_history?kind=' + encodeURIComponent(kind) + '&t=' + Date.now());
-                const data = await r.json();
-                const items = data.items || [];
-                lastResults = items;
-                document.getElementById('resCount').textContent = String(items.length);
-                renderTrackCards(items, kind);
-            } catch (_) {
-                showToast('Lỗi tải danh sách đã lưu', true);
-            }
-        }
-
-        function renderSearchResults(data) {
-            if (listViewMode !== 'search' && currentSrc === 1) return;
-            const srcLabel = (data.src === 1) ? 'YouTube' : 'ZingMP3';
-            document.getElementById('resHeading').textContent = '📋 Kết quả ' + srcLabel;
-            const items = data.items || [];
-            lastResults = items;
-            document.getElementById('resCount').textContent = String(items.length);
-            document.getElementById('btnShuffleZing').style.display = (data.src === 0 && items.length > 1) ? 'inline-flex' : 'none';
-
-            if (data.err === 'NO_WIFI') {
-                document.getElementById('resultsList').innerHTML = '<div class="empty-hint">ESP32 chưa có kết nối WiFi Internet!</div>';
-                return;
-            }
-            if (items.length === 0) {
-                const hint = data.query ? `Không tìm thấy "${escHtml(data.query)}"` : 'Gõ từ khóa ở trên để tìm nhạc trên ZingMP3 hoặc YouTube';
-                document.getElementById('resultsList').innerHTML = `<div class="empty-hint">${hint}</div>`;
-                return;
-            }
-            renderTrackCards(items, 'search');
-        }
-
-        function renderTrackCards(items, listKind) {
-            const wrap = document.getElementById('resultsList');
-            if (!items.length) {
-                wrap.innerHTML = '<div class="empty-hint">Danh sách trống</div>';
-                return;
-            }
-            wrap.innerHTML = items.map((it, idx) => {
-                const isPlaying = (curStatus.playing && curStatus.id && curStatus.id === it.id);
-                const dur = it.d ? fmtSec(it.d) : '--:--';
-                const posTag = (listKind === 'bm' && it.pos > 0) ? ` • ⏱ Tiếp tục ${fmtSec(it.pos)}` : '';
-                const sub = (it.a ? escHtml(it.a) + ' • ' : '') + dur + posTag;
-                const thumb = it.th ? escHtml(it.th) : FALLBACK_SVG;
-                return `<div class="track-item${isPlaying ? ' playing' : ''}" onclick="playItem(${idx}, '${listKind}')">
-                    <img class="track-thumb" loading="lazy" src="${thumb}" onerror="this.onerror=null;this.src=FALLBACK_SVG;">
-                    <div class="track-meta">
-                        <div class="track-title">${escHtml(it.t || it.id)}</div>
-                        <div class="track-sub">${sub}</div>
-                    </div>
-                    <button class="play-badge" title="Phát bài này">${isPlaying ? '❚❚' : '▶'}</button>
-                </div>`;
-            }).join('');
-        }
-
-        async function playItem(idx, listKind) {
-            const it = lastResults[idx];
-            if (!it) return;
-            try {
-                await postForm('/save_media_play', {
-                    src: String(it.s !== undefined ? it.s : currentSrc),
-                    idx: String(it.i !== undefined ? it.i : idx),
-                    id: it.id || '',
-                    title: it.t || '',
-                    artist: it.a || '',
-                    dur: String(it.d || 0),
-                    rand: '0',
-                    pos: String(it.pos || 0),
-                    bm: (listKind === 'bm') ? '1' : '0',
-                    hist: (listKind === 'watched') ? '1' : '0'
-                });
-                showToast('Đang mở: ' + (it.t || it.id));
-                setTimeout(fetchStatus, 450);
-                setTimeout(fetchStatus, 1800);
-            } catch (_) {
-                showToast('Lỗi gửi lệnh phát!', true);
-            }
-        }
-
-        async function playZingShuffle() {
-            if (!lastResults.length) return;
-            try {
-                await postForm('/save_media_play', {
-                    src: '0', idx: '0', id: lastResults[0].id || '', rand: '1'
-                });
-                showToast('Đang phát ngẫu nhiên danh sách ZingMP3');
-                setTimeout(fetchStatus, 450);
-            } catch (_) {
-                showToast('Lỗi gửi lệnh phát ngẫu nhiên!', true);
-            }
-        }
-
-        async function fetchKeywords() {
-            try {
-                const r = await fetch('/get_media_history?kind=kw&t=' + Date.now());
-                const data = await r.json();
-                const items = data.items || [];
-                document.getElementById('kwCount').textContent = items.length + '/32';
-                const box = document.getElementById('kwList');
-                if (!items.length) {
-                    box.innerHTML = '<div class="empty-hint">Chưa có từ khóa nào</div>';
-                    return;
-                }
-                box.innerHTML = items.map((kw, idx) =>
-                    `<div class="kw-chip" data-kw="${escHtml(kw)}" onclick="submitSearch(this.dataset.kw)">
-                        <span class="kw-text">${escHtml(kw)}</span>
-                        <button class="kw-del" title="Xóa" onclick="event.stopPropagation();deleteKeyword(${idx})">×</button>
-                    </div>`
-                ).join('');
-            } catch (_) {}
-        }
-
-        async function deleteKeyword(idx) {
-            try {
-                await postForm('/save_media_ctrl', { cmd: 'del_kw', val: String(idx) });
-                setTimeout(fetchKeywords, 120);
-            } catch (_) {}
-        }
-
-        const MODE_LABELS = {
-            ZING: 'ZingMP3',
-            YOUTUBE: 'YouTube',
-            BT: 'Bluetooth',
-            CLOCK: 'Đồng hồ',
-            RADIO: 'Radio',
-            TRUYEN: 'Truyện',
-            SD_AUDIO: 'Thẻ nhớ'
-        };
-
-        async function sendCtrl(cmd, val) {
-            try {
-                await postForm('/save_media_ctrl', { cmd, val: String(val) });
-                if (cmd === 'bookmark') {
-                    showToast('Đã lưu Bookmark!');
-                    setTimeout(() => { if (listViewMode === 'bm') loadSavedList('bm'); }, 450);
-                }
-                setTimeout(fetchStatus, 220);
-                if (cmd === 'next' || cmd === 'prev' || cmd === 'layout') {
-                    setTimeout(fetchStatus, 1800);
-                }
-            } catch (_) {
-                if (ws && ws.readyState === WebSocket.OPEN) {
-                    ws.send('#M_WEB_CTRL$' + cmd + ':' + val);
-                    setTimeout(fetchStatus, 250);
-                } else {
-                    showToast('Lỗi gửi lệnh điều khiển!', true);
-                }
-            }
-        }
-
-        function applyStatusUi(st) {
-            if (!st) return;
-            const prevId = curStatus.id;
-            curStatus = st;
-
-            const wBadge = document.getElementById('wifiBadge');
-            wBadge.textContent = st.wifi ? 'WiFi: OK' : 'WiFi: Mất kết nối';
-            wBadge.className = 'status-pill ' + (st.wifi ? 'ok' : 'err');
-
-            const modeBadge = document.getElementById('npMode');
-            const modeLabel = MODE_LABELS[st.mode] || '';
-            if (modeLabel) {
-                modeBadge.textContent = modeLabel;
-                modeBadge.style.display = 'inline-block';
-            } else {
-                modeBadge.style.display = 'none';
-            }
-            document.getElementById('npTitle').textContent = st.title || 'Chưa phát nhạc';
-            document.getElementById('npSub').textContent = st.artist || (st.playing ? 'Đang phát trên thiết bị' : 'Chọn bài để phát hoặc điều khiển');
-
-            const pct = (st.dur > 0) ? Math.min(100, Math.round((st.elapsed * 100) / st.dur)) : 0;
-            document.getElementById('npProg').style.width = pct + '%';
-            document.getElementById('npTime').textContent = st.dur > 0 ? (fmtSec(st.elapsed) + '/' + fmtSec(st.dur)) : fmtSec(st.elapsed);
-
-            const pp = document.getElementById('btnPlayPause');
-            pp.textContent = (st.playing && !st.paused) ? '⏸ Tạm dừng' : '▶ Phát tiếp';
-
-            if (!volDragging && typeof st.vol === 'number') {
-                document.getElementById('volSlider').value = st.vol;
-                document.getElementById('volVal').textContent = Math.round((st.vol * 100) / 32) + '%';
-            }
-
-            const isYt = (st.mode === 'YOUTUBE');
-            document.getElementById('ytExtraRow').style.display = isYt ? 'flex' : 'none';
-            if (isYt) {
-                const layName = YT_LAYOUTS[st.yt_layout || 1] || 'Vid 1:1';
-                document.getElementById('btnYtLayout').textContent = '🖥 Màn hình: ' + layName;
-            }
-
-            if (prevId !== st.id && lastResults.length) {
-                renderTrackCards(lastResults, listViewMode);
-            }
-        }
-
-        async function fetchStatus() {
-            try {
-                const r = await fetch('/get_media_status?t=' + Date.now());
-                const st = await r.json();
-                applyStatusUi(st);
-            } catch (_) {}
-        }
-
-        function initWs() {
-            const badge = document.getElementById('wsBadge');
-            try {
-                ws = new WebSocket(`ws://${window.location.hostname}/ws`);
-            } catch (_) {
-                return;
-            }
-            ws.onopen = () => {
-                badge.textContent = 'WS: OK';
-                badge.className = 'status-pill ok';
-                ws.send('#M_WEB_ENTER$');
-            };
-            ws.onclose = () => {
-                badge.textContent = 'WS: Offline';
-                badge.className = 'status-pill err';
-                setTimeout(initWs, 2500);
-            };
-            ws.onmessage = (ev) => {
-                const msg = String(ev.data || '');
-                if (msg.startsWith('MEDIA_STATUS:')) {
-                    try { applyStatusUi(JSON.parse(msg.substring(13))); } catch (_) {}
-                } else if (msg.startsWith('MEDIA_RES:')) {
-                    const parts = msg.split(':');
-                    const jid = parseInt(parts[1] || '0', 10);
-                    if (jid >= activeJobId) {
-                        clearInterval(pollTimer);
-                        setSearchBusy(false);
-                        fetchResults();
-                    }
-                } else if (msg === 'MEDIA_KW_CHANGED') {
-                    fetchKeywords();
-                } else if (msg === 'MEDIA_BM_CHANGED') {
-                    if (listViewMode === 'bm') loadSavedList('bm');
-                }
-            };
-        }
-
-        // Bind events
-        (function setupEvents() {
-            const inp = document.getElementById('searchInput');
-            const clr = document.getElementById('btnClear');
-            inp.addEventListener('input', () => {
-                clr.style.display = inp.value.length ? 'flex' : 'none';
-            });
-            inp.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') { e.preventDefault(); submitSearch(); }
-            });
-
-            const vs = document.getElementById('volSlider');
-            vs.addEventListener('input', () => {
-                volDragging = true;
-                const v = parseInt(vs.value, 10);
-                document.getElementById('volVal').textContent = Math.round((v * 100) / 32) + '%';
-                clearTimeout(volDebounce);
-                volDebounce = setTimeout(() => sendCtrl('vol', v), 120);
-            });
-            vs.addEventListener('change', () => {
-                const v = parseInt(vs.value, 10);
-                clearTimeout(volDebounce);
-                sendCtrl('vol', v);
-                setTimeout(() => { volDragging = false; }, 250);
-            });
-
-            initWs();
-            fetch('/get_media_hello?t=' + Date.now()).then(r => r.json()).then(applyStatusUi).catch(() => {});
-            fetchKeywords();
-            fetchResults();
-            setInterval(() => {
-                if (!ws || ws.readyState !== WebSocket.OPEN) fetchStatus();
-            }, 2500);
-        })();
-    </script>
+function selectSource(src){
+  currentSrc=src;document.getElementById('tabZing').className='seg-btn'+(src===0?' active-zing':'');document.getElementById('tabYt').className='seg-btn'+(src===1?' active-yt':'');
+  document.getElementById('ytSavedPills').style.display=(src===1)?'flex':'none';
+  if(src===0){listViewMode='search';fetchResults();}else setListView(listViewMode);
+}
+function setListView(mode){
+  listViewMode=mode;['pillSearch','pillWatched','pillBm'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  document.getElementById(mode==='search'?'pillSearch':mode==='watched'?'pillWatched':'pillBm').classList.add('active');
+  if(mode==='search')fetchResults();else loadSavedList(mode);
+}
+function clearSearchBox(){const i=document.getElementById('searchInput');i.value='';document.getElementById('btnClear').style.display='none';i.focus();}
+function setSearchBusy(b){document.getElementById('btnSearch').disabled=b;document.getElementById('searchSpin').style.display=b?'inline-block':'none';document.getElementById('searchBtnTxt').textContent=b?'Tìm...':'Tìm';}
+async function postForm(url,params){return fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:new URLSearchParams(params)}).then(r=>r.json());}
+async function submitSearch(overrideQuery){
+  const inp=document.getElementById('searchInput'),q=(overrideQuery!==undefined?overrideQuery:inp.value).trim();
+  if(!q){showToast('Nhập từ khóa cần tìm!',true);inp.focus();return;}
+  inp.value=q;document.getElementById('btnClear').style.display='flex';
+  if(currentSrc===1)setListView('search');
+  setSearchBusy(true);document.getElementById('resultsList').innerHTML='<div class="empty-hint">Đang tìm trên '+(currentSrc===0?'ZingMP3':'YouTube')+'...</div>';
+  try{
+    const data=await postForm('/save_media_search',{src:String(currentSrc),q});
+    if(!data.ok){setSearchBusy(false);showToast('Lỗi tìm kiếm',true);return;}
+    activeJobId=data.job_id||0;startJobPolling();
+  }catch(_){setSearchBusy(false);showToast('Không kết nối được ESP32',true);}
+}
+function startJobPolling(){
+  clearInterval(pollTimer);const t0=Date.now();
+  pollTimer=setInterval(async()=>{
+    if(Date.now()-t0>25000){clearInterval(pollTimer);setSearchBusy(false);showToast('Hết thời gian chờ',true);return;}
+    try{const d=await fetch('/get_media_results?t='+Date.now()).then(r=>r.json());if(!d.busy&&d.done_id>=activeJobId){clearInterval(pollTimer);setSearchBusy(false);renderSearchResults(d);fetchKeywords();}}catch(_){}
+  },450);
+}
+async function fetchResults(){try{const d=await fetch('/get_media_results?t='+Date.now()).then(r=>r.json());renderSearchResults(d);}catch(_){}}
+async function loadSavedList(kind){
+  listViewMode=kind;['pillSearch','pillWatched','pillBm'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  document.getElementById(kind==='watched'?'pillWatched':'pillBm').classList.add('active');
+  document.getElementById('btnShuffleZing').style.display='none';
+  document.getElementById('resHeading').textContent=(kind==='bm')?'Bookmark YouTube':'Video đã xem';
+  try{const d=await fetch('/get_media_history?kind='+encodeURIComponent(kind)+'&t='+Date.now()).then(r=>r.json());const items=d.items||[];lastResults=items;document.getElementById('resCount').textContent=String(items.length);renderTrackCards(items,kind);}catch(_){showToast('Lỗi tải danh sách',true);}
+}
+function renderSearchResults(data){
+  if(listViewMode!=='search'&&currentSrc===1)return;
+  document.getElementById('resHeading').textContent='Kết quả '+(data.src===1?'YouTube':'ZingMP3');
+  const items=data.items||[];lastResults=items;document.getElementById('resCount').textContent=String(items.length);
+  document.getElementById('btnShuffleZing').style.display=(data.src===0&&items.length>1)?'inline-flex':'none';
+  if(data.err==='NO_WIFI'){document.getElementById('resultsList').innerHTML='<div class="empty-hint">ESP32 chưa có kết nối WiFi!</div>';return;}
+  if(!items.length){document.getElementById('resultsList').innerHTML=`<div class="empty-hint">${data.query?`Không tìm thấy "${escHtml(data.query)}"`:'Nhập từ khóa để tìm bài hát hoặc video'}</div>`;return;}
+  renderTrackCards(items,'search');
+}
+function renderTrackCards(items,listKind){
+  const wrap=document.getElementById('resultsList');if(!items.length){wrap.innerHTML='<div class="empty-hint">Danh sách trống</div>';return;}
+  wrap.innerHTML=items.map((it,idx)=>{
+    const isPlaying=(curStatus.playing&&curStatus.id&&curStatus.id===it.id),dur=it.d?fmtSec(it.d):'--:--';
+    const posTag=(listKind==='bm'&&it.pos>0)?` · Tiếp ${fmtSec(it.pos)}`:'',sub=(it.a?escHtml(it.a)+' · ':'')+dur+posTag;
+    const imgHtml=it.th?`<img class="track-thumb" loading="lazy" src="${escHtml(it.th)}" onerror="this.style.visibility='hidden'">`:`<div class="track-thumb" style="display:flex;align-items:center;justify-content:center">🎵</div>`;
+    return `<div class="track-item${isPlaying?' playing':''}" onclick="playItem(${idx},'${listKind}')">${imgHtml}<div class="track-meta"><div class="track-title">${escHtml(it.t||it.id)}</div><div class="track-sub">${sub}</div></div><button class="play-badge">${isPlaying?'❚❚':'▶'}</button></div>`;
+  }).join('');
+}
+async function playItem(idx,listKind){
+  const it=lastResults[idx];if(!it)return;
+  try{
+    await postForm('/save_media_play',{src:String(it.s!==undefined?it.s:currentSrc),idx:String(it.i!==undefined?it.i:idx),id:it.id||'',title:it.t||'',artist:it.a||'',dur:String(it.d||0),rand:'0',pos:String(it.pos||0),bm:(listKind==='bm')?'1':'0',hist:(listKind==='watched')?'1':'0'});
+    showToast('Đang mở: '+(it.t||it.id));setTimeout(fetchStatus,450);setTimeout(fetchStatus,1800);
+  }catch(_){showToast('Lỗi gửi lệnh phát',true);}
+}
+async function playZingShuffle(){if(!lastResults.length)return;try{await postForm('/save_media_play',{src:'0',idx:'0',id:lastResults[0].id||'',rand:'1'});showToast('Đang phát ngẫu nhiên');setTimeout(fetchStatus,450);}catch(_){showToast('Lỗi phát ngẫu nhiên',true);}}
+async function fetchKeywords(){
+  try{
+    const d=await fetch('/get_media_history?kind=kw&t='+Date.now()).then(r=>r.json()),items=d.items||[];
+    document.getElementById('kwCount').textContent=items.length+'/32';
+    const box=document.getElementById('kwList');if(!items.length){box.innerHTML='<span style="font-size:11px;color:var(--mut)">Chưa có từ khóa</span>';return;}
+    box.innerHTML=items.map((kw,idx)=>`<div class="kw-chip" data-kw="${escHtml(kw)}" onclick="submitSearch(this.dataset.kw)"><span>${escHtml(kw)}</span><button class="kw-del" onclick="event.stopPropagation();deleteKeyword(${idx})">×</button></div>`).join('');
+  }catch(_){}
+}
+async function deleteKeyword(idx){try{await postForm('/save_media_ctrl',{cmd:'del_kw',val:String(idx)});setTimeout(fetchKeywords,120);}catch(_){}}
+const MODE_LABELS={ZING:'ZingMP3',YOUTUBE:'YouTube',BT:'Bluetooth',CLOCK:'Đồng hồ',RADIO:'Radio',TRUYEN:'Truyện',SD_AUDIO:'Thẻ nhớ'};
+async function sendCtrl(cmd,val){
+  try{
+    await postForm('/save_media_ctrl',{cmd,val:String(val)});
+    if(cmd==='bookmark'){showToast('Đã lưu Bookmark!');setTimeout(()=>{if(listViewMode==='bm')loadSavedList('bm');},450);}
+    setTimeout(fetchStatus,220);if(cmd==='next'||cmd==='prev'||cmd==='layout')setTimeout(fetchStatus,1800);
+  }catch(_){if(ws&&ws.readyState===1){ws.send('#M_WEB_CTRL$'+cmd+':'+val);setTimeout(fetchStatus,250);}else showToast('Lỗi gửi lệnh',true);}
+}
+function onScreenSelectChange(valStr){
+  const sel=document.getElementById('scrSelect');if(sel)sel.blur();const val=parseInt(valStr,10);if(isNaN(val))return;
+  scrSelectBusyUntil=Date.now()+1200;sendCtrl('layout',val);
+}
+function syncScreenComboUi(st){
+  const row=document.getElementById('mediaExtraRow'),sel=document.getElementById('scrSelect'),bmBtn=document.getElementById('btnYtBookmark'),opts=SCREEN_MODES_BY_PLAYER[st.mode];
+  if(!opts){row.style.display='none';bmBtn.style.display='none';lastScrCfgKey='';return;}
+  row.style.display='flex';const isYt=(st.mode==='YOUTUBE');bmBtn.style.display=isYt?'inline-flex':'none';
+  const hasMus=(st.has_mus!==false),cfgKey=st.mode+':'+(hasMus?'1':'0');
+  if(lastScrCfgKey!==cfgKey){
+    lastScrCfgKey=cfgKey;const needMusLock=(!hasMus&&st.mode!=='SD_AUDIO'&&!isYt);
+    sel.innerHTML=opts.map(o=>{const dis=(needMusLock&&o.val===0);return `<option value="${o.val}"${dis?' disabled':''}>${escHtml(dis?(o.label+' [Thiếu .mus]'):o.label)}</option>`;}).join('');
+  }
+  const rawScr=isYt?(typeof st.yt_layout==='number'?st.yt_layout:(typeof st.scr==='number'?st.scr:1)):(typeof st.scr==='number'?st.scr:1);
+  if(document.activeElement!==sel&&Date.now()>=scrSelectBusyUntil&&sel.value!==String(rawScr))sel.value=String(rawScr);
+}
+function applyStatusUi(st){
+  if(!st)return;const prevId=curStatus.id;curStatus=st;httpConnected=true;wifiInternetOk=!!st.wifi;updateConnUi();
+  const modeBadge=document.getElementById('npMode'),modeLabel=MODE_LABELS[st.mode]||'';
+  if(modeLabel){modeBadge.textContent=modeLabel;modeBadge.style.display='inline-block';}else modeBadge.style.display='none';
+  document.getElementById('npTitle').textContent=st.title||'Chưa phát nhạc';
+  document.getElementById('npSub').textContent=st.artist||(st.playing?'Đang phát trên thiết bị':'Sẵn sàng điều khiển từ xa');
+  const pct=(st.dur>0)?Math.min(100,Math.round((st.elapsed*100)/st.dur)):0;
+  document.getElementById('npProg').style.width=pct+'%';
+  document.getElementById('npTime').textContent=st.dur>0?(fmtSec(st.elapsed)+'/'+fmtSec(st.dur)):fmtSec(st.elapsed);
+  document.getElementById('btnPlayPause').textContent=(st.playing&&!st.paused)?'⏸':'▶';
+  if(!volDragging&&typeof st.vol==='number'){document.getElementById('volSlider').value=st.vol;document.getElementById('volVal').textContent=Math.round((st.vol*100)/32)+'%';}
+  syncScreenComboUi(st);if(prevId!==st.id&&lastResults.length)renderTrackCards(lastResults,listViewMode);
+}
+async function fetchStatus(){try{const st=await fetch('/get_media_status?t='+Date.now()).then(r=>r.json());applyStatusUi(st);}catch(_){httpConnected=false;updateConnUi();}}
+function initWs(){
+  if(window.__closing)return;try{ws=new WebSocket(`ws://${location.hostname}/ws`);if(!window.__wsHook){window.__wsHook=1;window.__wsL=[];const k=()=>{window.__closing=1;stopListPoll();stopThumbs();window.__wsL.forEach(s=>{try{s.onclose=null;s.onerror=null;s.close();}catch(_){}});window.__wsL=[];};window.addEventListener('pagehide',k);window.addEventListener('beforeunload',k);}window.__wsL.push(ws);}catch(_){return;}
+  ws.onopen=()=>{wsConnected=true;updateConnUi();ws.send('#M_WEB_ENTER$');};
+  ws.onclose=()=>{wsConnected=false;updateConnUi();setTimeout(initWs,2500);};
+  ws.onmessage=ev=>{
+    const msg=String(ev.data||'');
+    if(msg.startsWith('MEDIA_STATUS:')){try{applyStatusUi(JSON.parse(msg.substring(13)));}catch(_){}}
+    else if(msg.startsWith('MEDIA_RES:')){const jid=parseInt((msg.split(':')[1]||'0'),10);if(jid>=activeJobId){clearInterval(pollTimer);setSearchBusy(false);fetchResults();}}
+    else if(msg==='MEDIA_KW_CHANGED')fetchKeywords();
+    else if(msg==='MEDIA_BM_CHANGED'){if(listViewMode==='bm')loadSavedList('bm');}
+    else if(msg.startsWith('PORTAL_EVT:radio'))loadRadio();
+    else if(msg==='PORTAL_EVT:truyen_cat')loadTruyen(curTruyenKind==='truyen_chan'?'truyen_chan':'truyen_cat',lastTruyenCat);
+    else if(msg==='PORTAL_EVT:truyen_ep')loadTruyen('truyen_ep');
+    else if(msg==='PORTAL_EVT:truyen_bm')loadTruyen('truyen_bm');
+    else if(msg==='PORTAL_EVT:sd_list')loadSd(curSdPath);
+    else if(msg.startsWith('PORTAL_EVT:rec'))loadRec();
+  };
+}
+(function setupEvents(){
+  const inp=document.getElementById('searchInput'),clr=document.getElementById('btnClear');
+  inp.addEventListener('input',()=>{clr.style.display=inp.value.length?'flex':'none';});
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitSearch();}});
+  const vs=document.getElementById('volSlider');
+  vs.addEventListener('input',()=>{volDragging=true;const v=parseInt(vs.value,10);document.getElementById('volVal').textContent=Math.round((v*100)/32)+'%';clearTimeout(volDebounce);volDebounce=setTimeout(()=>sendCtrl('vol',v),120);});
+  vs.addEventListener('change',()=>{const v=parseInt(vs.value,10);clearTimeout(volDebounce);sendCtrl('vol',v);setTimeout(()=>{volDragging=false;},250);});
+  applySysTheme();initWs();
+  fetch('/get_media_hello?t='+Date.now()).then(r=>r.json()).then(applyStatusUi).catch(()=>{});
+  fetchKeywords();fetchResults();
+  setInterval(()=>{if(!ws||ws.readyState!==1)fetchStatus();},2500);
+})();
+</script>
 </body>
 </html>
